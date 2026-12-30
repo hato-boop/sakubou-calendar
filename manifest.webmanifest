@@ -1,0 +1,1 @@
+{"background_color":"#000000","description":"回転する地球と月、旧暦・二十四節気・七十二候、日の出・月の出を表示する暦アプリ","display":"standalone","icons":[{"purpose":"any","sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"lang":"ja","name":"朔望カレンダー","orientation":"portrait","scope":"./","short_name":"朔望","start_url":"./","theme_color":"#000000"}

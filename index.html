@@ -1,0 +1,1784 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#000000" />
+<meta name="description" content="回転する地球と月、旧暦・二十四節気・七十二候、日の出・月の出を表示する暦アプリ" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="data:image/png;base64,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" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="朔望" />
+<title>朔望カレンダー</title>
+<style>
+  :root{
+    --bg:#000; --fg:#f2efe8; --dim:#9a968c; --faint:#5d5a53;
+    --line:rgba(255,255,255,.16); --line2:rgba(255,255,255,.08);
+    --gold:#c9a86a; --moon:#e9e4d6; --day:#d8b978;
+    --serif:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP",serif;
+    --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{background:var(--bg)}
+  body{
+    margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);
+    padding:0 20px calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    font-size:15px;line-height:1.6;
+  }
+  .wrap{max-width:680px;margin:0 auto}
+  button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer;min-height:36px}
+  button:focus-visible,[tabindex]:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+
+  header{display:flex;justify-content:space-between;align-items:flex-start;padding:calc(26px + env(safe-area-inset-top,0px)) 2px 6px}
+  .wordmark{font-family:var(--serif);font-size:34px;letter-spacing:.18em;line-height:1.1;font-weight:500}
+  .wordmark small{display:block;font-size:10px;letter-spacing:.62em;color:var(--dim);margin-top:5px;font-family:var(--sans)}
+  .clockbox{text-align:right;padding-top:6px}
+  .clock{font-size:20px;font-variant-numeric:tabular-nums;letter-spacing:.08em}
+  .clocksub{font-size:10px;color:var(--dim);letter-spacing:.24em;margin-top:2px}
+  .livedot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:6px;vertical-align:2px}
+  .livedot.off{background:var(--faint)}
+
+  .view{display:none}
+  .view.active{display:block}
+
+  .globebox{position:relative;margin:2px auto 0;max-width:600px}
+  #globe{display:block;width:100%;touch-action:none;cursor:grab}
+  #globe:active{cursor:grabbing}
+  .draghint{text-align:center;color:var(--faint);font-size:11px;letter-spacing:.18em;margin-top:2px}
+  .controls{display:flex;justify-content:center;align-items:center;gap:10px;margin:14px 0 4px}
+  .controls button{
+    border:1px solid var(--line);border-radius:999px;padding:8px 20px;font-size:13px;
+    letter-spacing:.14em;color:var(--fg);min-height:40px;background:rgba(255,255,255,.02);
+  }
+  .controls button:active{background:rgba(255,255,255,.09)}
+  .controls button.now{border-color:rgba(201,168,106,.55);color:var(--gold)}
+
+  .dateline{display:flex;justify-content:center;align-items:baseline;gap:18px;margin:26px 0 4px;flex-wrap:wrap}
+  .dateline .greg{font-family:var(--serif);font-size:34px;letter-spacing:.06em}
+  .dateline .greg .dow{font-size:17px;color:var(--dim);margin-left:4px}
+  .dateline .sep{width:1px;height:30px;background:var(--line);align-self:center}
+  .dateline .kyu{font-family:var(--serif);font-size:20px;color:#d9d4c7;letter-spacing:.08em}
+  .yearline{text-align:center;color:var(--dim);font-size:12px;letter-spacing:.3em}
+  .placebar{display:flex;justify-content:center;margin:16px 0 2px}
+  .placebtn{
+    display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;
+    padding:9px 18px;font-size:14px;letter-spacing:.06em;background:rgba(255,255,255,.02);
+    min-height:44px;max-width:100%;
+  }
+  .placebtn:active{background:rgba(255,255,255,.09)}
+  .placedot{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--gold);
+    box-shadow:0 0 8px 2px rgba(255,200,110,.55)}
+  .placebtn .pname{font-family:var(--serif);letter-spacing:.1em;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .placecoord{color:var(--dim);font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .placebtn .chev{color:var(--faint)}
+  @media (max-width:420px){.placecoord{display:none}}
+
+  .sheet{
+    position:fixed;inset:0;z-index:30;display:none;align-items:flex-end;justify-content:center;
+    background:rgba(0,0,0,.72);
+  }
+  .sheet.open{display:flex}
+  .sheetpanel{
+    width:min(560px,100%);max-height:88vh;overflow-y:auto;background:#101010;
+    border:1px solid var(--line);border-bottom:none;border-radius:18px 18px 0 0;
+    padding:22px 22px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  @media (min-width:640px){
+    .sheet{align-items:center}
+    .sheetpanel{border-bottom:1px solid var(--line);border-radius:18px}
+  }
+  .sheethead{display:flex;align-items:center;justify-content:space-between}
+  .sheethead h2{font-family:var(--serif);font-size:21px;letter-spacing:.24em;margin:0;font-weight:500}
+  .sheetclose{width:40px;height:40px;font-size:20px;color:var(--dim);border-radius:50%}
+  .sheetclose:active{background:rgba(255,255,255,.09)}
+  .sheetnote{color:var(--dim);font-size:12.5px;margin:8px 0 4px;line-height:1.8}
+  .sheetpanel h4{font-family:var(--serif);font-size:14px;letter-spacing:.22em;color:var(--dim);
+    margin:22px 0 6px;font-weight:500}
+  .placerow{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line2)}
+  .placeselect{
+    flex:1;display:flex;align-items:center;gap:10px;text-align:left;padding:11px 4px;
+    min-height:48px;min-width:0;
+  }
+  .placeselect .pname{font-size:15px;letter-spacing:.05em;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .placeselect .pcoord{color:var(--faint);font-size:11.5px;font-variant-numeric:tabular-nums;
+    white-space:nowrap;margin-left:auto}
+  .placeselect .check{flex:0 0 auto;width:16px;color:var(--gold);font-size:14px;text-align:center}
+  .placerow.active .pname{color:var(--gold)}
+  .rowbtn{flex:0 0 auto;color:var(--dim);font-size:12.5px;padding:8px 10px;min-height:40px;
+    border:1px solid var(--line2);border-radius:999px}
+  .rowbtn:active{background:rgba(255,255,255,.09)}
+  .rowbtn.del{color:#c08a7a}
+  .customempty{color:var(--faint);font-size:13px;margin:6px 0 0}
+  .placeform{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+  .placeform .full{grid-column:1/-1}
+  .placeform label{display:block;color:var(--dim);font-size:11.5px;letter-spacing:.14em;margin-bottom:5px}
+  .placeform input{
+    width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;
+    color:var(--fg);font-family:inherit;font-size:16px;padding:11px 12px;min-height:48px;
+  }
+  .placeform input:focus{outline:1px solid var(--gold);outline-offset:1px}
+  .formerror{grid-column:1/-1;color:#d99a86;font-size:13px;min-height:18px;margin:0}
+  .formactions{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end}
+  .formactions button{border:1px solid var(--line);border-radius:999px;padding:10px 24px;
+    font-size:13.5px;letter-spacing:.12em;min-height:44px}
+  .formactions button.primary{border-color:rgba(201,168,106,.6);color:var(--gold)}
+  .formactions button:active{background:rgba(255,255,255,.09)}
+
+  .termline{display:flex;align-items:center;gap:18px;margin:28px 4px 0}
+  .termline .rule{flex:1;height:1px;background:var(--line)}
+  .termname{font-family:var(--serif);font-size:27px;letter-spacing:.34em;text-indent:.34em}
+  .termname.today{color:var(--gold)}
+  .termen{text-align:center;color:var(--dim);font-size:10.5px;letter-spacing:.24em;text-indent:.24em;margin-top:5px;text-transform:uppercase}
+  .termmeaning{
+    max-width:560px;margin:16px auto 0;text-align:center;color:#d8d2c4;
+    font-size:14.5px;line-height:1.95;letter-spacing:.03em;
+  }
+  .termsub{text-align:center;color:var(--dim);font-size:12.5px;margin-top:14px;letter-spacing:.06em;line-height:1.9}
+  .termsub b{color:var(--fg);font-weight:500}
+
+  .datarow{display:grid;grid-template-columns:repeat(4,1fr);margin:30px 0 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+  .datarow .cell{padding:16px 4px 14px;text-align:center}
+  .datarow .cell+.cell{border-left:1px solid var(--line2)}
+  .datarow svg{display:block;margin:0 auto 7px}
+  .datarow .lab{font-size:11px;color:var(--dim);letter-spacing:.3em;text-indent:.3em}
+  .datarow .val{font-size:21px;font-variant-numeric:tabular-nums;margin-top:3px;letter-spacing:.04em}
+  .datasub{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;color:var(--dim);font-size:12.5px;margin-top:12px;font-variant-numeric:tabular-nums}
+  .datasub b{color:var(--fg);font-weight:500;margin-left:6px}
+
+  .stripbox{margin:30px 2px 0}
+  .stripbox .cap{display:flex;justify-content:space-between;color:var(--dim);font-size:11.5px;letter-spacing:.14em;margin-bottom:4px}
+  #strip{display:block;width:100%;cursor:pointer}
+
+  .life{display:flex;gap:26px;align-items:center;margin:34px 4px 0;padding-top:26px;border-top:1px solid var(--line2)}
+  .life .ringbox{flex:0 0 auto}
+  .life h3{font-family:var(--serif);font-size:16px;letter-spacing:.22em;margin:0 0 10px;font-weight:500}
+  .life ul{list-style:none;margin:0;padding:0;color:var(--dim);font-size:13.5px;line-height:2}
+  .life ul b{color:var(--fg);font-weight:500;font-variant-numeric:tabular-nums}
+  .sw{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:8px}
+  @media (max-width:520px){
+    .life{gap:18px}
+    .dateline{gap:12px;flex-wrap:nowrap}
+    .dateline .greg{font-size:25px;white-space:nowrap}
+    .dateline .greg .dow{font-size:14px}
+    .dateline .kyu{font-size:16.5px;white-space:nowrap}
+    .dateline .sep{height:24px}
+    .wordmark{font-size:29px}
+  }
+
+  .viewhead{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 6px}
+  .viewhead .title{font-family:var(--serif);font-size:25px;letter-spacing:.12em;text-align:center}
+  .viewhead .subtitle{text-align:center;color:var(--dim);font-size:12px;letter-spacing:.14em;margin-top:3px}
+  .navbtn{border:1px solid var(--line);border-radius:999px;width:44px;height:44px;font-size:17px;color:var(--fg);flex:0 0 auto}
+  .navbtn:active{background:rgba(255,255,255,.09)}
+  .monthsummary{text-align:center;color:var(--dim);font-size:13px;margin:12px 0 18px;font-variant-numeric:tabular-nums}
+  .monthsummary b{color:var(--fg);font-weight:500}
+  .dowrow,.monthgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .dowrow div{text-align:center;color:var(--faint);font-size:11px;padding:4px 0;letter-spacing:.1em}
+  .dowrow div:first-child{color:#b07a6a}.dowrow div:last-child{color:#7d94c4}
+  .daycell{
+    border:1px solid var(--line2);border-radius:10px;padding:7px 1px 6px;text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:1px;min-height:82px;position:relative;
+  }
+  .daycell:active{background:rgba(255,255,255,.07)}
+  .daycell .old{font-family:var(--serif);font-size:13.5px;line-height:1.25;white-space:nowrap}
+  .daycell .greg2{font-size:10.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+  .daycell .mark{font-size:9.5px;color:var(--gold);letter-spacing:.04em;line-height:1.3;min-height:12px}
+  .daycell.key{border-color:rgba(233,228,214,.5)}
+  .daycell.today{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+  .blank{min-height:82px}
+  .legend{color:var(--dim);font-size:12px;margin-top:16px;line-height:2}
+  .legend .gold{color:var(--gold)}
+
+  .yearring{display:block;width:100%;max-width:520px;margin:6px auto 0}
+  .termdetail{text-align:center;margin:8px 10px 0}
+  .termdetail .tname{font-family:var(--serif);font-size:26px;letter-spacing:.3em;text-indent:.3em}
+  .termdetail .tdate{color:var(--dim);font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums;letter-spacing:.08em}
+  .termdetail .tnote{color:#d8d2c4;font-size:14.5px;margin:14px auto 0;line-height:1.95;max-width:560px}
+  .termdetail .tkou{color:var(--dim);font-size:12.5px;margin-top:8px;letter-spacing:.1em}
+  .termlist{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:28px 0 0}
+  @media (min-width:560px){.termlist{grid-template-columns:repeat(4,1fr)}}
+  .termbtn{border:1px solid var(--line2);border-radius:10px;padding:10px 4px;text-align:center;min-height:64px}
+  .termbtn .tn{font-family:var(--serif);font-size:16px;letter-spacing:.14em}
+  .termbtn .td{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;margin-top:2px}
+  .termbtn.past{opacity:.45}
+  .termbtn.sel{border-color:var(--gold)}
+  .termbtn.next .tn{color:var(--gold)}
+
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line2);color:var(--faint);font-size:11.5px;line-height:1.9;text-align:center;letter-spacing:.05em}
+
+  nav.tabs{
+    position:fixed;left:0;right:0;bottom:0;background:rgba(0,0,0,.92);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line2);display:flex;justify-content:space-around;
+    padding:6px 12px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    z-index:10;
+  }
+  nav.tabs button{
+    font-family:var(--serif);font-size:16px;letter-spacing:.3em;text-indent:.3em;color:var(--faint);
+    padding:10px 26px 12px;position:relative;min-height:48px;
+  }
+  nav.tabs button.active{color:var(--fg)}
+  nav.tabs button.active::after{
+    content:"";position:absolute;left:50%;bottom:3px;width:5px;height:5px;border-radius:50%;
+    background:var(--fg);transform:translateX(-50%);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="wordmark">朔望<small>SAKUBO</small></div>
+    <div class="clockbox">
+      <div class="clock" id="clock">--:--:--</div>
+      <div class="clocksub"><span class="livedot" id="livedot"></span><span id="clocklabel">日本時</span></div>
+    </div>
+  </header>
+
+  <section class="view active" id="view-today">
+    <div class="globebox">
+      <canvas id="globe" role="img" aria-label="回転する地球と、軌道上の月"></canvas>
+    </div>
+    <div class="draghint">地球を左右にドラッグで時刻を移動</div>
+    <div class="controls">
+      <button id="prevday" aria-label="前日">‹ 前日</button>
+      <button id="nowbtn" class="now">今</button>
+      <button id="nextday" aria-label="翌日">翌日 ›</button>
+    </div>
+
+    <div class="dateline">
+      <span class="greg" id="gregdate">—</span>
+      <span class="sep"></span>
+      <span class="kyu" id="kyudate">—</span>
+    </div>
+    <div class="yearline" id="yearline">—</div>
+    <div class="placebar">
+      <button class="placebtn" id="placebtn" aria-haspopup="dialog">
+        <span class="placedot"></span>
+        <span class="pname" id="placename">横浜市金沢区</span>
+        <span class="placecoord" id="placecoord">北緯35.33° 東経139.62°</span>
+        <span class="chev">›</span>
+      </button>
+    </div>
+
+    <div class="termline"><span class="rule"></span><span class="termname" id="termname">—</span><span class="rule"></span></div>
+    <div class="termen" id="termen">—</div>
+    <p class="termmeaning" id="termmeaning">—</p>
+    <div class="termsub" id="termsub">—</div>
+
+    <div class="datarow">
+      <div class="cell">
+        <svg width="30" height="18" viewBox="0 0 30 18" fill="none" stroke="#9a968c" stroke-width="1.2">
+          <path d="M6 15a9 9 0 0 1 18 0"/><path d="M15 2v3M6.5 5.5l2 2M23.5 5.5l-2 2M2 15h26"/>
+        </svg>
+        <div class="lab">日の出</div><div class="val" id="sunrise">—</div>
+      </div>
+      <div class="cell">
+        <svg width="30" height="18" viewBox="0 0 30 18" fill="none" stroke="#9a968c" stroke-width="1.2">
+          <path d="M6 15a9 9 0 0 1 18 0"/><path d="M15 5V2M6.5 7.5l-2-2M23.5 7.5l2-2M2 15h26"/>
+        </svg>
+        <div class="lab">日の入り</div><div class="val" id="sunset">—</div>
+      </div>
+      <div class="cell">
+        <svg width="30" height="18" viewBox="0 0 30 18" fill="none" stroke="#9a968c" stroke-width="1.2">
+          <path d="M19 2a7.5 7.5 0 1 0 6 11A9 9 0 0 1 19 2z"/><path d="M7 15V8M4 11l3-3 3 3"/>
+        </svg>
+        <div class="lab">月の出</div><div class="val" id="moonrise">—</div>
+      </div>
+      <div class="cell">
+        <svg width="22" height="18" viewBox="0 0 22 18" fill="none" stroke="#9a968c" stroke-width="1.2">
+          <circle cx="11" cy="9" r="7"/>
+        </svg>
+        <div class="lab">月齢</div><div class="val" id="moonage">—</div>
+      </div>
+    </div>
+    <div class="datasub" id="datasub"></div>
+
+    <div class="stripbox">
+      <div class="cap"><span id="stripcap">朔から晦日まで</span><span id="stripphase"></span></div>
+      <canvas id="strip" role="img" aria-label="今月の月の満ち欠け"></canvas>
+    </div>
+
+    <div class="life">
+      <div class="ringbox"><svg id="dayring" width="158" height="158" viewBox="0 0 158 158" role="img" aria-label="一日の輪。昼の長さと月の出入り"></svg></div>
+      <div>
+        <h3>一日の輪</h3>
+        <ul id="lifelists"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-month">
+    <div class="viewhead">
+      <button class="navbtn" id="prevmonth" aria-label="前の月">‹</button>
+      <div>
+        <div class="title" id="monthtitle">—</div>
+        <div class="subtitle" id="monthsub">—</div>
+      </div>
+      <button class="navbtn" id="nextmonth" aria-label="次の月">›</button>
+    </div>
+    <div class="monthsummary" id="monthsummary">—</div>
+    <div class="dowrow"><div>日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div>土</div></div>
+    <div class="monthgrid" id="monthgrid"></div>
+    <div class="legend">
+      <div><span class="gold">節気名</span> は二十四節気の日。白枠は朔日と十五日、金枠は今日。</div>
+      <div>日付をタップすると、その日の地球と月を「今日」に映します。</div>
+    </div>
+  </section>
+
+  <section class="view" id="view-year">
+    <div class="viewhead">
+      <button class="navbtn" id="prevyear" aria-label="前の年">‹</button>
+      <div>
+        <div class="title" id="yeartitle">—</div>
+        <div class="subtitle">二十四節気の輪</div>
+      </div>
+      <button class="navbtn" id="nextyear" aria-label="次の年">›</button>
+    </div>
+    <svg class="yearring" id="yearring" viewBox="0 0 400 400" role="img" aria-label="一年の節気の輪"></svg>
+    <div class="termdetail" id="termdetail"></div>
+    <div class="termlist" id="termlist"></div>
+  </section>
+
+  <footer id="footernote">
+    横浜市金沢区（北緯35.33°・東経139.62°）を基準に、太陽と月の位置から計算しています。<br>
+    旧暦・二十四節気と時刻の表示は、日本時を基準にしています。
+  </footer>
+</div>
+
+<div class="sheet" id="placesheet" aria-hidden="true">
+  <div class="sheetpanel" role="dialog" aria-modal="true" aria-labelledby="placetitle">
+    <div class="sheethead">
+      <h2 id="placetitle">場所</h2>
+      <button class="sheetclose" id="placeclose" aria-label="閉じる">×</button>
+    </div>
+    <p class="sheetnote">選んだ場所で、日の出・日の入り・月の出入りを計算し、地球の光点もその場所に移ります。旧暦・二十四節気と時刻の表示は日本時のままです。</p>
+    <h4>主な場所</h4>
+    <div id="presetlist"></div>
+    <h4>追加した場所</h4>
+    <div id="customlist"></div>
+    <p class="customempty" id="customempty">まだありません。下の欄から名前と緯度・経度で追加できます。</p>
+    <h4 id="placeformtitle">場所を追加</h4>
+    <form class="placeform" id="placeform" novalidate>
+      <div class="full">
+        <label for="place-name">名前</label>
+        <input id="place-name" type="text" maxlength="30" placeholder="例：岐阜市" autocomplete="off">
+      </div>
+      <div>
+        <label for="place-lat">緯度（−90〜90）</label>
+        <input id="place-lat" type="number" step="any" inputmode="decimal" placeholder="35.42">
+      </div>
+      <div>
+        <label for="place-lon">経度（−180〜180）</label>
+        <input id="place-lon" type="number" step="any" inputmode="decimal" placeholder="136.76">
+      </div>
+      <p class="formerror" id="placeerror" role="alert"></p>
+      <div class="formactions">
+        <button type="button" id="placecanceledit" style="display:none">編集をやめる</button>
+        <button type="submit" class="primary" id="placesubmit">追加する</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<nav class="tabs" aria-label="表示切替">
+  <button data-view="today" class="active">今日</button>
+  <button data-view="month">月</button>
+  <button data-view="year">年</button>
+</nav>
+
+<script>
+'use strict';
+/* ================= 天文計算（Meeus の低精度式） ================= */
+var D2R=Math.PI/180, R2D=180/Math.PI;
+function norm360(x){return ((x%360)+360)%360;}
+function sinD(x){return Math.sin(x*D2R);}
+function cosD(x){return Math.cos(x*D2R);}
+function JD(ms){return ms/86400000+2440587.5;}
+function msFromJD(jd){return (jd-2440587.5)*86400000;}
+var LAT=35.33, LON=139.62; /* 横浜市金沢区 */
+
+function sunPos(ms){
+  var jd=JD(ms), T=(jd-2451545)/36525;
+  var L0=norm360(280.46646+T*(36000.76983+0.0003032*T));
+  var M=357.52911+T*(35999.05029-0.0001537*T);
+  var e=0.016708634-T*(0.000042037+0.0000001267*T);
+  var C=(1.914602-T*(0.004817+0.000014*T))*sinD(M)
+       +(0.019993-0.000101*T)*sinD(2*M)+0.000289*sinD(3*M);
+  var omega=125.04-1934.136*T;
+  var lambda=norm360(L0+C-0.00569-0.00478*sinD(omega));
+  var eps0=23+(26+(21.448-T*(46.815+T*(0.00059-T*0.001813)))/60)/60;
+  var eps=eps0+0.00256*cosD(omega);
+  var ra=norm360(Math.atan2(cosD(eps)*sinD(lambda),cosD(lambda))*R2D);
+  var dec=Math.asin(sinD(eps)*sinD(lambda))*R2D;
+  var distAU=1.000001018*(1-e*e)/(1+e*cosD(M+C));
+  return {lambda:lambda,ra:ra,dec:dec,eps:eps,distKm:distAU*149597870.7};
+}
+var MOON_LR=[
+[0,0,1,0,6288774,-20905355],[2,0,-1,0,1274027,-3699111],[2,0,0,0,658314,-2955968],
+[0,0,2,0,213618,-569925],[0,1,0,0,-185116,48888],[0,0,0,2,-114332,-3149],
+[2,0,-2,0,58793,246158],[2,-1,-1,0,57066,-152138],[2,0,1,0,53322,-170733],
+[2,-1,0,0,45758,-204586],[0,1,-1,0,-40923,-129620],[1,0,0,0,-34720,108743],
+[0,1,1,0,-30383,104755],[2,0,0,-2,15327,10321],[0,0,1,2,-12528,0],
+[0,0,1,-2,10980,79661],[4,0,-1,0,10675,-34782],[0,0,3,0,10034,-23210],
+[4,0,-2,0,8548,-21636],[2,1,-1,0,-7888,24208],[2,1,0,0,-6766,30824],
+[1,0,-1,0,-5163,-8379],[1,1,0,0,4987,-16675],[2,-1,1,0,4036,-12831],
+[2,0,2,0,3994,-10445],[4,0,0,0,3861,-11650],[2,0,-3,0,3665,14403],
+[0,1,-2,0,-2689,-7003],[2,0,-1,2,-2602,0],[2,-1,-2,0,2390,10056],
+[1,0,1,0,-2348,6322],[2,-2,0,0,2236,-9884],[0,1,2,0,-2120,5751],
+[0,2,0,0,-2069,0],[2,-2,-1,0,2048,-4950],[2,0,1,-2,-1773,4130],
+[2,0,0,2,-1595,0],[4,-1,-1,0,1215,-3958],[0,0,2,2,-1110,0],
+[3,0,-1,0,-892,3258],[2,1,1,0,-810,2616],[4,-1,-2,0,759,-1897],
+[0,2,-1,0,-713,-2117],[2,2,-1,0,-700,2354],[2,1,-2,0,691,0],
+[2,-1,0,-2,596,0],[4,0,1,0,549,-1423],[0,0,4,0,537,-1117],
+[4,1,0,0,520,-1571],[1,0,-2,0,-487,-1739],[2,1,0,-2,-399,0],
+[0,0,2,-2,-381,-1491],[1,1,1,0,351,-1410],[3,-2,-1,0,-340,0],
+[4,0,-3,0,330,0],[2,-1,2,0,327,0],[0,2,1,0,-323,1165],
+[1,1,-1,0,299,0],[2,0,3,0,294,0],[2,0,-1,-2,0,8752]];
+var MOON_B=[
+[0,0,0,1,5128122],[0,0,1,1,280602],[0,0,1,-1,277693],[2,0,0,-1,173237],
+[2,0,-1,1,55413],[2,0,-1,-1,46271],[2,0,0,1,32573],[0,0,2,1,17198],
+[2,0,1,-1,9266],[0,0,2,-1,8822],[2,-1,0,-1,8216],[2,0,-2,-1,4324],
+[2,0,1,1,4200],[2,1,0,-1,-3359],[2,-1,-1,1,2463],[2,-1,0,1,2211],
+[2,-1,-1,-1,2065],[0,1,-1,-1,-1870],[4,0,-1,-1,1828],[0,1,0,1,-1794],
+[0,0,3,-1,-1749],[0,1,-1,1,-1491],[1,0,0,1,-1410],[0,1,1,1,-1344],
+[0,1,1,-1,-1335],[1,0,0,-1,1107],[2,0,-3,1,1021],[0,0,3,1,833],
+[4,0,-2,-1,777],[4,0,-1,1,671],[2,0,-2,1,607],[2,0,-3,-1,596],
+[2,-1,1,-1,491],[2,0,2,1,-451],[0,0,2,3,439],[2,0,2,-1,422],
+[2,0,-3,-1,-366],[2,1,-1,1,-351],[0,1,2,1,331],[2,-1,1,1,315],
+[2,-2,0,-1,302],[0,0,1,3,-283],[2,1,1,-1,-229],[1,1,0,-1,223],
+[1,1,0,1,223],[0,1,-2,-1,-220],[2,1,-1,-1,-220],[1,0,-1,-1,-185],
+[2,-1,-2,-1,181],[0,1,2,-1,-177],[4,0,-2,1,176],[4,-1,-1,-1,166],
+[1,0,1,1,-164],[4,0,1,-1,132],[1,0,-1,1,-119],[4,-1,0,-1,115],
+[2,-2,0,1,107]];
+function moonPos(ms){
+  var jd=JD(ms), T=(jd-2451545)/36525;
+  var Lp=norm360(218.3164477+481267.88123421*T-0.0015786*T*T+T*T*T/538841-T*T*T*T/65194000);
+  var D =norm360(297.8501921+445267.1114034*T-0.0018819*T*T+T*T*T/545868-T*T*T*T/113065000);
+  var M =norm360(357.5291092+35900.0502909*T-0.0001536*T*T+T*T*T/24490000);
+  var Mp=norm360(134.9633964+477198.8675055*T+0.0087414*T*T+T*T*T/69699-T*T*T*T/14712000);
+  var F =norm360(93.2720950+483202.0175233*T-0.0036539*T*T-T*T*T/3526000+T*T*T*T/863310000);
+  var E=1-0.002516*T-0.0000074*T*T;
+  var sl=0,sr=0,sb=0,i,t,arg,ef;
+  for(i=0;i<MOON_LR.length;i++){t=MOON_LR[i];arg=t[0]*D+t[1]*M+t[2]*Mp+t[3]*F;
+    ef=Math.pow(E,Math.abs(t[1]));sl+=t[4]*ef*sinD(arg);sr+=t[5]*ef*cosD(arg);}
+  for(i=0;i<MOON_B.length;i++){t=MOON_B[i];arg=t[0]*D+t[1]*M+t[2]*Mp+t[3]*F;
+    sb+=t[4]*Math.pow(E,Math.abs(t[1]))*sinD(arg);}
+  var A1=119.75+131.849*T, A2=53.09+479264.290*T, A3=313.45+481266.484*T;
+  sl+=3958*sinD(A1)+1962*sinD(Lp-F)+318*sinD(A2);
+  sb+=-2235*sinD(Lp)+382*sinD(A3)+175*sinD(A1-F)+175*sinD(A1+F)+127*sinD(Lp-Mp)-115*sinD(Lp+Mp);
+  var lambda=norm360(Lp+sl/1e6), beta=sb/1e6, dist=385000.56+sr/1000;
+  var eps=sunPos(ms).eps;
+  var ra=norm360(Math.atan2(sinD(lambda)*cosD(eps)-Math.tan(beta*D2R)*sinD(eps),cosD(lambda))*R2D);
+  var dec=Math.asin(sinD(beta)*cosD(eps)+cosD(beta)*sinD(eps)*sinD(lambda))*R2D;
+  return {lambda:lambda,beta:beta,ra:ra,dec:dec,distKm:dist};
+}
+function gmst(ms){
+  var jd=JD(ms), T=(jd-2451545)/36525;
+  return norm360(280.46061837+360.98564736629*(jd-2451545)+0.000387933*T*T-T*T*T/38710000);
+}
+function altOf(ms,ra,dec){
+  var H=norm360(gmst(ms)+LON-ra); if(H>180)H-=360;
+  return Math.asin(sinD(LAT)*sinD(dec)+cosD(LAT)*cosD(dec)*cosD(H))*R2D;
+}
+function sunAlt(ms){var s=sunPos(ms);return altOf(ms,s.ra,s.dec);}
+function moonAlt(ms){var m=moonPos(ms);return altOf(ms,m.ra,m.dec);}
+function moonH0(ms){var m=moonPos(ms);var pi=Math.asin(6378.14/m.distKm)*R2D;return 0.7275*pi-34/60;}
+function moonIllum(ms){
+  var s=sunPos(ms), m=moonPos(ms);
+  var psi=Math.acos(sinD(s.dec)*sinD(m.dec)+cosD(s.dec)*cosD(m.dec)*cosD(s.ra-m.ra));
+  var i=Math.atan2(s.distKm*Math.sin(psi), m.distKm-s.distKm*Math.cos(psi));
+  return (1+Math.cos(i))/2;
+}
+function elongation(ms){return norm360(moonPos(ms).lambda-sunPos(ms).lambda);}
+
+/* ---- 日本時 ---- */
+var JST=9*3600e3;
+function jstParts(ms){var d=new Date(ms+JST);return{y:d.getUTCFullYear(),mo:d.getUTCMonth()+1,d:d.getUTCDate(),h:d.getUTCHours(),mi:d.getUTCMinutes(),s:d.getUTCSeconds(),dow:d.getUTCDay()};}
+function jstMs(y,mo,d,h,mi){return Date.UTC(y,mo-1,d,h||0,mi||0)-JST;}
+function startOfJstDay(ms){var p=jstParts(ms);return jstMs(p.y,p.mo,p.d);}
+function pad2(n){return (n<10?'0':'')+n;}
+function fmtTime(ms){var p=jstParts(ms);return p.h+':'+pad2(p.mi);}
+function fmtMD(ms){var p=jstParts(ms);return p.mo+'月'+p.d+'日';}
+var DOW=['日','月','火','水','木','金','土'];
+
+/* ---- 日の出入り・月の出入り ---- */
+var eventCache={};
+function dayEvents(y,mo,d){
+  var key=y+'-'+mo+'-'+d;
+  if(eventCache[key])return eventCache[key];
+  var start=jstMs(y,mo,d);
+  function scan(f){
+    var ev=[],pt=start,pv=f(pt),i,t,v,a,b,fa,m,fm,k;
+    for(i=1;i<=144;i++){t=start+i*600e3;v=f(t);
+      if((pv<0&&v>=0)||(pv>=0&&v<0)){
+        a=pt;b=t;fa=pv;
+        for(k=0;k<40;k++){m=(a+b)/2;fm=f(m);if((fa<0)===(fm<0)){a=m;fa=fm;}else b=m;}
+        ev.push({t:(a+b)/2,rising:v>pv});
+      }
+      pt=t;pv=v;}
+    return ev;
+  }
+  function transit(f){
+    var best=start,bv=f(start),i,t,v;
+    for(i=1;i<=144;i++){t=start+i*600e3;v=f(t);if(v>bv){bv=v;best=t;}}
+    var a=best-600e3,b=best+600e3;
+    for(i=0;i<40;i++){var m1=a+(b-a)*0.382,m2=a+(b-a)*0.618;
+      if(f(m1)<f(m2))a=m1;else b=m2;}
+    return (a+b)/2;
+  }
+  var res={
+    sun:scan(function(t){return sunAlt(t)+0.833;}),
+    moon:scan(function(t){return moonAlt(t)-moonH0(t);}),
+    sunTransit:transit(sunAlt),
+    moonTransit:transit(moonAlt)
+  };
+  eventCache[key]=res;
+  return res;
+}
+
+/* ---- 朔（新月）Meeus 第49章 ---- */
+function newMoonMs(k){
+  var T=k/1236.85;
+  var jde=2451550.09766+29.530588861*k+0.00015437*T*T-0.000000150*T*T*T+0.00000000073*T*T*T*T;
+  var E=1-0.002516*T-0.0000074*T*T;
+  var M=2.5534+29.10535670*k-0.0000014*T*T-0.00000011*T*T*T;
+  var Mp=201.5643+385.81693528*k+0.0107582*T*T+0.00001238*T*T*T-0.000000058*T*T*T*T;
+  var F=160.7108+390.67050284*k-0.0016118*T*T-0.00000227*T*T*T+0.000000011*T*T*T*T;
+  var Om=124.7746-1.56375588*k+0.0020672*T*T+0.00000215*T*T*T;
+  var terms=[
+    [-0.40720,0,1,0],[0.17241,1,0,0],[0.01608,0,2,0],[0.01039,0,0,2],
+    [0.00739,1,-1,0],[-0.00514,1,1,0],[0.00208,2,0,0],[-0.00111,0,1,-2],
+    [-0.00057,0,1,2],[0.00056,1,2,0],[-0.00042,0,3,0],[0.00042,1,0,2],
+    [0.00038,1,0,-2],[-0.00024,1,-2,0],[-0.00007,2,1,0],
+    [0.00004,0,2,-2],[0.00004,3,0,0],[0.00003,1,1,-2],[0.00003,0,2,2],
+    [-0.00003,1,1,2],[-0.00003,1,-1,2],[-0.00002,1,-1,-2],[-0.00002,1,3,0],
+    [0.00002,0,4,0]];
+  var corr=-0.00017*sinD(Om),i,t,ePow;
+  for(i=0;i<terms.length;i++){t=terms[i];
+    ePow=Math.abs(t[1])===2?E*E:(Math.abs(t[1])===1?E:1);
+    corr+=t[0]*ePow*sinD(t[1]*M+t[2]*Mp+t[3]*F);}
+  return msFromJD(jde+corr)-69000; /* ΔT≒69秒 */
+}
+function kForMs(ms){return Math.round((JD(ms)-2451550.09766)/29.530588861);}
+function prevNewMoon(ms){var k=kForMs(ms),t=newMoonMs(k);
+  while(t>ms){k--;t=newMoonMs(k);}
+  while(newMoonMs(k+1)<=ms){k++;t=newMoonMs(k);}
+  return {t:t,k:k};}
+function phaseMoment(newMoonT,targetElong){
+  /* 朔から targetElong（90=上弦,180=望,270=下弦）になる時刻 */
+  var approx=newMoonT+targetElong/360*29.530588861*86400e3;
+  var a=approx-3*86400e3,b=approx+3*86400e3,i,m;
+  function diff(t){var d=norm360(elongation(t)-targetElong);if(d>180)d-=360;return d;}
+  for(i=0;i<48;i++){m=(a+b)/2;if(diff(m)<0)a=m;else b=m;}
+  return (a+b)/2;
+}
+
+/* ---- 太陽黄経の交差（節気・中気） ---- */
+function angDiff(a,b){var d=norm360(a-b);if(d>180)d-=360;return d;}
+function solarTermMs(targetLambda,approxMs){
+  var a=approxMs-25*86400e3,b=approxMs+25*86400e3;
+  var fa=angDiff(sunPos(a).lambda,targetLambda),fb=angDiff(sunPos(b).lambda,targetLambda);
+  if(!(fa<0&&fb>0)){
+    var pt=approxMs-60*86400e3,pv=angDiff(sunPos(pt).lambda,targetLambda),i,t,v;
+    for(i=1;i<=120;i++){t=approxMs-60*86400e3+i*86400e3;v=angDiff(sunPos(t).lambda,targetLambda);
+      if(pv<0&&v>=0){a=pt;b=t;break;}pt=t;pv=v;}
+  }
+  for(var j=0;j<50;j++){var m=(a+b)/2;if(angDiff(sunPos(m).lambda,targetLambda)<0)a=m;else b=m;}
+  return (a+b)/2;
+}
+
+/* ================= 二十四節気・七十二候 ================= */
+var TERMS=[ /* 立春から黄経15°ごと */
+ {name:'立春',yomi:'りっしゅん',lambda:315,en:'Beginning of Spring',seed:[2,4], meaning:'暦の上で春が始まる日。寒さはまだ厳しいものの、日差しの強さや風の匂いに春の兆しが現れ始める。旧暦では正月の頃にあたり、一年の始まりとされてきた。'},
+ {name:'雨水',yomi:'うすい',lambda:330,en:'Rain Water',seed:[2,19],meaning:'降る雪が雨に変わり、積もった雪や氷が解け始める頃。山の雪解け水が川を潤し、農作業の準備や草木の芽吹きが少しずつ進む。'},
+ {name:'啓蟄',yomi:'けいちつ',lambda:345,en:'Awakening of Insects',seed:[3,6],meaning:'「啓」は開く、「蟄」は虫が土に隠れること。冬ごもりしていた虫たちが、暖かさに誘われて土の中から這い出てくる頃。'},
+ {name:'春分',yomi:'しゅんぶん',lambda:0,en:'Spring Equinox',seed:[3,20],meaning:'太陽が真東から昇って真西に沈み、昼と夜の長さがほぼ等しくなる日。春の彼岸の中日にあたり、自然をたたえ、生き物を慈しむ日とされる。'},
+ {name:'清明',yomi:'せいめい',lambda:15,en:'Pure Brightness',seed:[4,5],meaning:'万物が清らかで、生き生きとして見える頃。草木が芽吹いて花が咲き、空は澄んで、春の光に満ちあふれる。'},
+ {name:'穀雨',yomi:'こくう',lambda:30,en:'Grain Rain',seed:[4,20],meaning:'穀物を育てる恵みの雨が降る頃。田畑を潤す雨が降りやすくなり、種まきや田植えの準備が本格化する。'},
+ {name:'立夏',yomi:'りっか',lambda:45,en:'Beginning of Summer',seed:[5,5],meaning:'暦の上で夏が始まる日。野山の緑が濃くなり、さわやかな風が吹く。蛙が鳴き始め、夏の気配が日に日に強まる。'},
+ {name:'小満',yomi:'しょうまん',lambda:60,en:'Lesser Fullness',seed:[5,21],meaning:'草木が成長して、天地に満ち始める頃。「満」は満ちるという意味で、麦の穂が実り、田植えの準備が進む。'},
+ {name:'芒種',yomi:'ぼうしゅ',lambda:75,en:'Grain in Ear',seed:[6,6],meaning:'「芒（のぎ）」のある穀物、稲や麦などの種をまく頃。梅雨入りが近づき、雨の日が増えてくる。'},
+ {name:'夏至',yomi:'げし',lambda:90,en:'Summer Solstice',seed:[6,21],meaning:'一年で昼が最も長く、夜が最も短い日。太陽が空の最も高いところを通る。この日を境に昼は短くなっていくが、暑さはこれからが本番。'},
+ {name:'小暑',yomi:'しょうしょ',lambda:105,en:'Lesser Heat',seed:[7,7],meaning:'暑さが少しずつ強くなっていく頃。梅雨明けが近づき、蓮の花が咲き、蝉が鳴き始める。'},
+ {name:'大暑',yomi:'たいしょ',lambda:120,en:'Greater Heat',seed:[7,23],meaning:'一年で最も暑い頃。夏の盛りで、土用の丑の日もこの時期にあたる。'},
+ {name:'立秋',yomi:'りっしゅう',lambda:135,en:'Beginning of Autumn',seed:[8,7],meaning:'暦の上で秋が始まる日。暑さはまだ続くものの、夕風や虫の音に秋の気配が混じり始める。この日を過ぎると暑中見舞いは残暑見舞いになる。'},
+ {name:'処暑',yomi:'しょしょ',lambda:150,en:'End of Heat',seed:[8,23],meaning:'「処」は止まる、落ち着くという意味。厳しい暑さが峠を越えて収まり始める頃。稲が実り、台風の季節でもある。'},
+ {name:'白露',yomi:'はくろ',lambda:165,en:'White Dew',seed:[9,7],meaning:'草木に白い露が結ぶ頃。朝晩が涼しくなり、秋の気配が深まっていく。'},
+ {name:'秋分',yomi:'しゅうぶん',lambda:180,en:'Autumn Equinox',seed:[9,23],meaning:'昼と夜の長さがほぼ等しくなる日。秋の彼岸の中日にあたり、夕日は真西に沈む。稲刈りの頃で、秋が深まっていく。'},
+ {name:'寒露',yomi:'かんろ',lambda:195,en:'Cold Dew',seed:[10,8],meaning:'露が冷たく感じられ、霜に近づく頃。紅葉が始まり、秋の収穫が進む。'},
+ {name:'霜降',yomi:'そうこう',lambda:210,en:'Frost Descent',seed:[10,23],meaning:'霜が降り始める頃。朝晩の冷え込みが強まり、紅葉が進んで、冬が近づいてくる。'},
+ {name:'立冬',yomi:'りっとう',lambda:225,en:'Beginning of Winter',seed:[11,7],meaning:'暦の上で冬が始まる日。木枯らしが吹き、冬の気配が現れ始める。'},
+ {name:'小雪',yomi:'しょうせつ',lambda:240,en:'Lesser Snow',seed:[11,22],meaning:'わずかながら雪が降り始める頃。北国では雪が積もり始め、柑橘の実が色づく。'},
+ {name:'大雪',yomi:'たいせつ',lambda:255,en:'Greater Snow',seed:[12,7],meaning:'雪が激しく降り、積もる頃。冬が本格化し、動物たちは冬ごもりに入る。'},
+ {name:'冬至',yomi:'とうじ',lambda:270,en:'Winter Solstice',seed:[12,22],meaning:'一年で夜が最も長く、昼が最も短い日。太陽の力が最も弱まる日とされ、ここから再び日が長くなっていく転機。柚子湯に入り、かぼちゃを食べて無病息災を願う風習がある。'},
+ {name:'小寒',yomi:'しょうかん',lambda:285,en:'Lesser Cold',seed:[1,5],meaning:'寒さが厳しくなり始める頃。「寒の入り」と呼ばれ、ここから節分までが寒中とされる。'},
+ {name:'大寒',yomi:'だいかん',lambda:300,en:'Greater Cold',seed:[1,20],meaning:'一年で最も寒い頃。寒さが極まる一方で、春は確実に近づいている。味噌や酒の仕込みに適した時期とされる。'}
+];
+var KOU=[ /* 立春の初候から5°ごと */
+'東風解凍','黄鶯睍睆','魚上氷','土脉潤起','霞始靆','草木萌動','蟄虫啓戸','桃始笑','菜虫化蝶',
+'雀始巣','桜始開','雷乃発声','玄鳥至','鴻雁北','虹始見','葭始生','霜止出苗','牡丹華',
+'蛙始鳴','蚯蚓出','竹笋生','蚕起食桑','紅花栄','麦秋至','螳螂生','腐草為蛍','梅子黄',
+'乃東枯','菖蒲華','半夏生','温風至','蓮始開','鷹乃学習','桐始結花','土潤溽暑','大雨時行',
+'涼風至','寒蝉鳴','蒙霧升降','綿柎開','天地始粛','禾乃登','草露白','鶺鴒鳴','玄鳥去',
+'雷乃収声','蟄虫坏戸','水始涸','鴻雁来','菊花開','蟋蟀在戸','霜始降','霎時施','楓蔦黄',
+'山茶始開','地始凍','金盞香','虹蔵不見','朔風払葉','橘始黄','閉塞成冬','熊蟄穴','鱖魚群',
+'乃東生','麋角解','雪下出麦','芹乃栄','水泉動','雉始雊','款冬華','水沢腹堅','鶏始乳'];
+var termCache={};
+function termsOfYear(y){
+  if(termCache[y])return termCache[y];
+  var arr=TERMS.map(function(t){
+    return {name:t.name,yomi:t.yomi,lambda:t.lambda,en:t.en,meaning:t.meaning,
+            ms:solarTermMs(t.lambda,jstMs(y,t.seed[0],t.seed[1],12))};
+  });
+  arr.sort(function(a,b){return a.ms-b.ms;});
+  termCache[y]=arr;
+  return arr;
+}
+function termInfoAt(ms){
+  var y=jstParts(ms).y;
+  var all=termsOfYear(y-1).concat(termsOfYear(y),termsOfYear(y+1));
+  var cur=null,next=null,i;
+  for(i=0;i<all.length;i++){
+    if(all[i].ms<=ms)cur=all[i];
+    else{next=all[i];break;}
+  }
+  var lambda=sunPos(ms).lambda;
+  var kouIdx=Math.floor(norm360(lambda-315)/5)%72;
+  return {cur:cur,next:next,lambda:lambda,kou:KOU[kouIdx],
+          isTermDay:cur&&startOfJstDay(cur.ms)===startOfJstDay(ms)};
+}
+
+/* ================= 旧暦 ================= */
+var monthCache={};
+function buildMonths(year){
+  /* year-1年の冬至を含む月（11月）から、year+1年の冬至の先まで */
+  if(monthCache[year])return monthCache[year];
+  var wsPrev=solarTermMs(270,jstMs(year-1,12,22,12));
+  var wsNext=solarTermMs(270,jstMs(year+1,12,22,12));
+  var k=prevNewMoon(wsPrev).k;
+  var months=[];
+  while(months.length<42){
+    var nm=newMoonMs(k),nmNext=newMoonMs(k+1);
+    var start=startOfJstDay(nm),end=startOfJstDay(nmNext);
+    if(start>wsNext+40*86400e3)break;
+    months.push({k:k,newMoon:nm,start:start,end:end,num:null,leap:false,chuki:[]});
+    k++;
+  }
+  var chukiLambdas=[270,300,330,0,30,60,90,120,150,180,210,240];
+  months.forEach(function(m){
+    var mid=(m.start+m.end)/2, sunLam=sunPos(mid).lambda;
+    chukiLambdas.forEach(function(lam){
+      var d=angDiff(lam,sunLam);
+      if(Math.abs(d)<25){
+        var t=solarTermMs(lam,mid+d*86400e3);
+        if(t>=m.start&&t<m.end)m.chuki.push({lambda:lam,t:t});
+      }
+    });
+  });
+  var wsIdx=[];
+  months.forEach(function(m,i){
+    if(m.chuki.some(function(c){return c.lambda===270;}))wsIdx.push(i);
+  });
+  for(var s=0;s<wsIdx.length;s++){
+    var i0=wsIdx[s], i1=(s+1<wsIdx.length)?wsIdx[s+1]:months.length;
+    var leapIdx=-1,i;
+    if(i1-i0===13){
+      for(i=i0;i<i1;i++){if(months[i].chuki.length===0){leapIdx=i;break;}}
+    }
+    var num=11;
+    for(i=i0;i<i1;i++){
+      if(i===leapIdx){months[i].num=months[i-1].num;months[i].leap=true;}
+      else{
+        if(i>i0)num=num%12+1;
+        months[i].num=num;months[i].leap=false;
+      }
+    }
+  }
+  monthCache[year]=months;
+  return months;
+}
+function kyureki(ms){
+  var months=buildMonths(jstParts(ms).y);
+  var day=startOfJstDay(ms),m=null,idx=-1,i;
+  for(i=0;i<months.length;i++){
+    if(day>=months[i].start&&day<months[i].end){m=months[i];idx=i;break;}
+  }
+  if(!m)return null;
+  var year=null;
+  for(i=idx;i>=0;i--){
+    if(months[i].num===1&&!months[i].leap){year=jstParts(months[i].start).y;break;}
+  }
+  if(year===null){
+    /* 年始（旧暦1月より前）の11・12月は前年の旧暦年 */
+    for(i=idx;i<months.length;i++){
+      if(months[i].num===1&&!months[i].leap){year=jstParts(months[i].start).y-1;break;}
+    }
+  }
+  if(year===null)year=jstParts(m.start).y;
+  return {year:year,month:m.num,leap:m.leap,
+          day:Math.round((day-m.start)/86400e3)+1,
+          monthObj:m,months:months};
+}
+function monthByK(k){
+  var nm=newMoonMs(k);
+  var q=kyureki(nm+12*3600e3);
+  return q?q.monthObj:null;
+}
+var PHASE_NAMES={1:'朔',3:'三日月',7:'上弦の頃',8:'上弦の頃',13:'十三夜',15:'望',
+  16:'十六夜',17:'立待月',18:'居待月',19:'寝待月',20:'更待月',23:'下弦の頃',26:'有明月',29:'晦日へ',30:'晦日'};
+
+/* ================= 大陸データと地表テクスチャ ================= */
+/* [経度,緯度] の簡略化した海岸線ポリゴン */
+var LAND_POLYS=[
+/* ユーラシア */
+[[-9,37],[-9,43],[-2,44],[-1,46],[-5,48],[0,49],[2,51],[5,53],[8,54],[8,57],[5,58],[5,60],
+ [10,63],[13,66],[16,68],[22,70],[28,71],[33,69],[40,67],[46,68],[54,69],[66,69],[73,72],
+ [82,73],[92,75],[102,77],[112,74],[122,72],[132,71],[142,72],[152,70],[162,69],[172,67],
+ [178,65],[172,61],[163,60],[160,55],[156,51],[151,59],[144,59],[141,53],[140,47],[136,45],
+ [132,43],[130,42],[129,39],[129,35],[126,34],[126,38],[122,38],[120,35],[122,31],[120,27],
+ [115,23],[110,20],[108,16],[109,12],[107,9],[104,8],[101,6],[100,2],[99,5],[98,10],[97,15],
+ [94,17],[92,21],[89,22],[86,20],[81,16],[77,8],[73,18],[68,23],[66,25],[61,25],[57,27],
+ [52,28],[49,30],[50,25],[55,24],[59,22],[56,17],[46,12],[43,12],[40,16],[38,22],[35,28],
+ [34,31],[36,36],[31,36],[27,37],[23,36],[20,40],[16,40],[14,42],[10,44],[7,44],[3,43],
+ [0,39],[-2,37],[-6,36]],
+/* アフリカ */
+[[-6,35],[3,37],[10,37],[18,33],[25,32],[31,31],[33,28],[35,24],[38,21],[40,15],[43,12],
+ [48,11],[51,12],[49,6],[44,0],[41,-6],[40,-12],[37,-19],[34,-25],[29,-31],[24,-34],
+ [19,-35],[17,-31],[15,-25],[13,-17],[12,-9],[13,-3],[9,2],[6,4],[0,5],[-6,5],[-11,7],
+ [-16,12],[-17,16],[-16,21],[-15,26],[-11,30],[-8,33]],
+/* 北アメリカ */
+[[-168,66],[-161,70],[-148,70],[-133,69],[-121,69],[-110,68],[-97,69],[-87,69],[-81,72],
+ [-76,71],[-71,64],[-66,60],[-61,53],[-65,46],[-69,44],[-71,41],[-74,39],[-76,35],[-79,33],
+ [-81,28],[-81,25],[-84,29],[-88,30],[-93,29],[-97,26],[-97,22],[-95,19],[-91,19],[-88,21],
+ [-87,17],[-85,12],[-82,9],[-78,8],[-82,14],[-88,14],[-93,15],[-97,16],[-101,18],[-105,20],
+ [-109,23],[-113,29],[-116,32],[-120,35],[-123,40],[-124,46],[-128,51],[-134,57],[-142,60],
+ [-151,60],[-158,57],[-163,59],[-166,61]],
+/* グリーンランド */
+[[-57,64],[-52,60],[-44,60],[-40,62],[-34,67],[-25,70],[-20,74],[-24,79],[-34,82],
+ [-48,81],[-57,77],[-56,71],[-54,66]],
+/* 南アメリカ */
+[[-78,8],[-73,11],[-66,10],[-58,8],[-51,4],[-45,-2],[-37,-5],[-35,-9],[-39,-14],[-39,-20],
+ [-42,-24],[-48,-27],[-52,-33],[-57,-38],[-61,-40],[-63,-42],[-65,-46],[-67,-50],[-68,-54],
+ [-71,-54],[-73,-48],[-73,-40],[-72,-33],[-70,-26],[-70,-19],[-72,-17],[-76,-14],[-79,-8],
+ [-80,-4],[-78,2],[-77,5]],
+/* オーストラリア */
+[[113,-22],[114,-27],[115,-33],[118,-35],[124,-33],[130,-32],[135,-35],[139,-37],[144,-38],
+ [149,-37],[152,-33],[153,-27],[152,-22],[148,-19],[144,-15],[142,-11],[141,-15],[140,-18],
+ [136,-16],[135,-12],[132,-11],[128,-14],[123,-16],[119,-19],[115,-21]],
+/* 日本・本州 */
+[[140,34.8],[141,36.5],[141.5,38.5],[141.3,40.5],[140.6,41.8],[140,40.8],[139.7,38.8],
+ [137.8,37.3],[136,35.6],[134.5,34.7],[132,34.2],[130.9,33.9],[131.2,33.7],[132.8,33.9],
+ [134.6,34.2],[136.2,34.6],[137.6,34.7],[138.8,35],[139.7,35.1]],
+/* 北海道 */
+[[140.2,42.4],[141.8,42.2],[143.5,42],[145.2,43.2],[144.5,44],[142.8,45.2],[141.6,45.2],
+ [140.4,43.6],[140,42.8]],
+/* 九州 */
+[[130,31],[131.2,31.2],[131.7,32.6],[131,33.9],[130,33.9],[129.7,32.8],[130,31.8]],
+/* 四国 */
+[[132.8,33.4],[134,33.4],[134.6,34.1],[133.4,34.1],[132.9,33.8]],
+/* イギリス */
+[[-5,50],[-3,53],[-4.6,55],[-3,58.3],[-1,57],[0.5,54],[1.4,51.3],[-1,50.7],[-3.5,50.2]],
+/* アイスランド */
+[[-22,64],[-15,63.5],[-14,66.3],[-19,66.6],[-22.5,65.5]],
+/* イタリア */
+[[8,44],[10.5,44],[13,45.5],[14,42],[16.5,40.5],[18.3,40.2],[16.8,38.8],[15.7,38],[16.2,39.5],
+ [14.5,41],[12.5,42.5],[10,43.5]],
+/* マダガスカル */
+[[44,-13],[49,-14],[50,-17],[47,-23],[45,-25.5],[44,-22],[43.5,-18],[44,-15]],
+/* ボルネオ */
+[[109,1],[110,2.8],[113,4.8],[117,6.8],[119,2],[117.5,-2],[114,-3.5],[110,-2.5],[109,0]],
+/* スマトラ */
+[[95.5,5.5],[98,3],[101,0],[104,-3],[105.8,-5.8],[103.5,-4.5],[100.5,-1.5],[97.5,2.5],[95.8,4.8]],
+/* ジャワ */
+[[105.8,-6.8],[110,-6.9],[114.5,-7.6],[114.4,-8.7],[109,-7.8],[106,-7.6]],
+/* ニューギニア */
+[[131,-1],[136,-1.8],[141,-2.8],[146,-6.5],[150,-9.5],[147,-9.8],[142,-8.2],[137,-7.2],
+ [132,-4.5],[131,-2.5]],
+/* フィリピン（ルソン） */
+[[120,18.3],[121.8,18.2],[122,16],[121.5,14],[122,13.5],[121,13.7],[120.2,14.2],[119.9,16]],
+/* フィリピン（ミンダナオ） */
+[[122,7.8],[124,8.8],[126.4,7.3],[126.2,6],[123.5,6.8],[122.2,7]],
+/* スラウェシ */
+[[119,-0.5],[121,0.8],[123.8,0.8],[121,-1.5],[120.5,-3.5],[119.5,-5.5],[119,-3]],
+/* ニュージーランド北島 */
+[[173,-35],[176,-37.5],[178,-38],[176.5,-40],[174.8,-41.3],[174,-39.5],[172.8,-36.5]],
+/* ニュージーランド南島 */
+[[172.7,-40.6],[174,-41.7],[173,-42.8],[171,-44.5],[168.5,-46.5],[167,-45.8],[169,-43.8],[171.5,-41.8]],
+/* スリランカ */
+[[79.8,9.8],[81.8,8.6],[81.6,6],[79.9,6.2],[79.8,8.5]],
+/* 台湾 */
+[[120.1,23],[121.9,25.2],[122,24],[121,22.6],[120.2,22.4]],
+/* 朝鮮半島はユーラシアに含む。サハリン */
+[[142,50],[142.8,52.5],[142.6,54.5],[141.9,52],[141.8,50.5]],
+/* キューバ */
+[[-84.8,21.9],[-80,23],[-75,20.8],[-74.2,20.2],[-79,21.7],[-84,22.3]],
+/* タスマニア */
+[[145,-40.8],[148,-41],[147.8,-43.5],[145.5,-43.3],[144.8,-41.8]]
+];
+var MASK_W=1440, MASK_H=720;
+var landMask=new Uint8Array(MASK_W*MASK_H);
+var texRGB=new Uint8Array(MASK_W*MASK_H*3);
+function buildTexture(){
+  var row,poly,i,j;
+  for(var p=0;p<LAND_POLYS.length;p++){
+    poly=LAND_POLYS[p];
+    var minLat=90,maxLat=-90;
+    for(i=0;i<poly.length;i++){if(poly[i][1]<minLat)minLat=poly[i][1];if(poly[i][1]>maxLat)maxLat=poly[i][1];}
+    var r0=Math.max(0,Math.floor((90-maxLat)/180*MASK_H));
+    var r1=Math.min(MASK_H-1,Math.ceil((90-minLat)/180*MASK_H));
+    for(row=r0;row<=r1;row++){
+      var lat=90-(row+0.5)/MASK_H*180;
+      var xs=[];
+      for(i=0,j=poly.length-1;i<poly.length;j=i++){
+        var xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];
+        if((yi>lat)!==(yj>lat))xs.push(xi+(lat-yi)/(yj-yi)*(xj-xi));
+      }
+      xs.sort(function(a,b){return a-b;});
+      for(var s=0;s+1<xs.length;s+=2){
+        var c0=Math.max(0,Math.round((xs[s]+180)/360*MASK_W));
+        var c1=Math.min(MASK_W-1,Math.round((xs[s+1]+180)/360*MASK_W));
+        for(var c=c0;c<=c1;c++)landMask[row*MASK_W+c]=1;
+      }
+    }
+  }
+  /* 南極大陸 */
+  for(row=0;row<MASK_H;row++){
+    var la=90-(row+0.5)/MASK_H*180;
+    if(la<-63)for(var cc=0;cc<MASK_W;cc++)landMask[row*MASK_W+cc]=1;
+  }
+  function mix(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}
+  function clamp01(x){return x<0?0:x>1?1:x;}
+  function smooth(a,b,x){var t=clamp01((x-a)/(b-a));return t*t*(3-2*t);}
+  function inBox(lat,lon,la0,la1,lo0,lo1){
+    return smooth(la0-3,la0+3,lat)*(1-smooth(la1-3,la1+3,lat))*
+           smooth(lo0-4,lo0+4,lon)*(1-smooth(lo1-4,lo1+4,lon));
+  }
+  for(row=0;row<MASK_H;row++){
+    var lat2=90-(row+0.5)/MASK_H*180, alat=Math.abs(lat2);
+    for(var col=0;col<MASK_W;col++){
+      var lon=(col+0.5)/MASK_W*360-180;
+      var idx=row*MASK_W+col, land=landMask[idx]===1;
+      var noise=0.92+0.08*Math.sin(lon*2.7+lat2*5.1)*Math.sin(lat2*3.3-lon*1.3)
+               +0.05*Math.sin(lon*11+lat2*17);
+      var colr;
+      if(!land){
+        var deep=[15,52,92], tropic=[19,82,110], polar=[13,42,72];
+        colr=mix(deep,tropic,1-smooth(8,34,alat));
+        colr=mix(colr,polar,smooth(48,72,alat));
+        /* 沿岸の浅瀬 */
+        var nearLand=false;
+        if(col>0&&landMask[idx-1])nearLand=true;
+        if(col<MASK_W-1&&landMask[idx+1])nearLand=true;
+        if(row>0&&landMask[idx-MASK_W])nearLand=true;
+        if(row<MASK_H-1&&landMask[idx+MASK_W])nearLand=true;
+        if(nearLand)colr=mix(colr,[46,116,140],0.55);
+      }else{
+        var temperate=[94,124,76], tropical=[56,108,64], boreal=[108,120,94],
+            tundra=[148,150,134], arid=[188,158,108], ice=[226,233,238];
+        colr=mix(temperate,tropical,1-smooth(10,26,alat));
+        colr=mix(colr,boreal,smooth(46,60,lat2));
+        colr=mix(colr,tundra,smooth(62,72,lat2));
+        var aridW=0;
+        aridW=Math.max(aridW,inBox(lat2,lon,14,33,-18,36));   /* サハラ */
+        aridW=Math.max(aridW,inBox(lat2,lon,12,32,34,60));    /* アラビア */
+        aridW=Math.max(aridW,inBox(lat2,lon,-31,-17,112,146));/* 豪州内陸 */
+        aridW=Math.max(aridW,inBox(lat2,lon,34,48,48,92)*0.8);/* 中央アジア */
+        aridW=Math.max(aridW,inBox(lat2,lon,21,37,-119,-99)); /* 北米南西部 */
+        aridW=Math.max(aridW,inBox(lat2,lon,-31,-17,17,31));  /* カラハリ */
+        aridW=Math.max(aridW,inBox(lat2,lon,-30,-15,-71,-66));/* アタカマ */
+        colr=mix(colr,arid,aridW*0.92);
+        var iceW=Math.max(smooth(70,76,lat2),smooth(-60,-66,lat2));
+        if(lon>-62&&lon<-18&&lat2>59)iceW=Math.max(iceW,smooth(59,64,lat2)); /* グリーンランド */
+        colr=mix(colr,ice,clamp01(iceW));
+      }
+      texRGB[idx*3]  =Math.max(0,Math.min(255,colr[0]*noise));
+      texRGB[idx*3+1]=Math.max(0,Math.min(255,colr[1]*noise));
+      texRGB[idx*3+2]=Math.max(0,Math.min(255,colr[2]*noise));
+    }
+  }
+}
+buildTexture();
+
+/* ================= 状態 ================= */
+var state={
+  ms:Date.now(), live:true, view:'today',
+  refMs:Date.now(), refLon:126, refLat:25,
+  monthK:null, year:null, selTermLambda:null
+};
+function $(id){return document.getElementById(id);}
+
+/* ================= 場所 ================= */
+var PRESET_PLACES=[
+  {id:'yokohama-kanazawa',name:'横浜市金沢区',lat:35.33,lon:139.62},
+  {id:'tokyo',name:'東京',lat:35.68,lon:139.69},
+  {id:'sapporo',name:'札幌',lat:43.06,lon:141.35},
+  {id:'sendai',name:'仙台',lat:38.27,lon:140.87},
+  {id:'nagoya',name:'名古屋',lat:35.18,lon:136.91},
+  {id:'kyoto',name:'京都',lat:35.01,lon:135.77},
+  {id:'osaka',name:'大阪',lat:34.69,lon:135.50},
+  {id:'hiroshima',name:'広島',lat:34.39,lon:132.46},
+  {id:'fukuoka',name:'福岡',lat:33.59,lon:130.40},
+  {id:'naha',name:'那覇',lat:26.21,lon:127.68},
+  {id:'london',name:'ロンドン',lat:51.51,lon:-0.13},
+  {id:'paris',name:'パリ',lat:48.86,lon:2.35},
+  {id:'new-york',name:'ニューヨーク',lat:40.71,lon:-74.01},
+  {id:'los-angeles',name:'ロサンゼルス',lat:34.05,lon:-118.24},
+  {id:'sydney',name:'シドニー',lat:-33.87,lon:151.21}
+];
+var customPlaces=[];
+var activePlaceId=PRESET_PLACES[0].id;
+var editingPlaceId=null;
+var PLACES_KEY='sakubo.places.v1';
+function allPlaces(){return PRESET_PLACES.concat(customPlaces);}
+function activePlace(){
+  var list=allPlaces(),i;
+  for(i=0;i<list.length;i++)if(list[i].id===activePlaceId)return list[i];
+  return PRESET_PLACES[0];
+}
+function validCoord(lat,lon){
+  return typeof lat==='number'&&typeof lon==='number'&&
+    isFinite(lat)&&isFinite(lon)&&lat>=-90&&lat<=90&&lon>=-180&&lon<=180;
+}
+function fmtCoord(lat,lon){
+  return (lat>=0?'北緯':'南緯')+Math.abs(lat).toFixed(2)+'° '+
+         (lon>=0?'東経':'西経')+Math.abs(lon).toFixed(2)+'°';
+}
+function savePlaces(){
+  try{
+    localStorage.setItem(PLACES_KEY,JSON.stringify(
+      {custom:customPlaces,activeId:activePlaceId}));
+  }catch(e){}
+}
+function loadPlaces(){
+  try{
+    var raw=localStorage.getItem(PLACES_KEY);
+    if(raw){
+      var data=JSON.parse(raw);
+      if(data&&Array.isArray(data.custom)){
+        customPlaces=data.custom.filter(function(pl){
+          return pl&&typeof pl.id==='string'&&typeof pl.name==='string'&&
+                 pl.name.trim()!==''&&validCoord(pl.lat,pl.lon);
+        }).map(function(pl){
+          return {id:pl.id,name:pl.name.slice(0,30),lat:pl.lat,lon:pl.lon};
+        });
+      }
+      if(data&&typeof data.activeId==='string')activePlaceId=data.activeId;
+    }
+  }catch(e){}
+  var place=activePlace();
+  activePlaceId=place.id;
+  applyPlace(place,{recenter:place.id!==PRESET_PLACES[0].id,redraw:false});
+}
+function applyPlace(place,opts){
+  opts=opts||{};
+  LAT=place.lat;LON=place.lon;activePlaceId=place.id;
+  eventCache={};
+  lastTodayKey='';
+  if(opts.recenter){
+    state.refMs=state.ms;
+    state.refLon=place.lon;
+    state.refLat=Math.max(-38,Math.min(46,place.lat*0.72));
+  }
+  $('placename').textContent=place.name;
+  $('placecoord').textContent=fmtCoord(place.lat,place.lon);
+  $('footernote').innerHTML=
+    escapeHtml(place.name)+'（'+fmtCoord(place.lat,place.lon)+'）を基準に、太陽と月の位置から計算しています。<br>'+
+    '旧暦・二十四節気と時刻の表示は、日本時を基準にしています。';
+  savePlaces();
+  renderPlaceLists();
+  if(opts.redraw!==false){
+    drawGlobe();
+    renderToday();
+  }
+}
+function escapeHtml(t){
+  return String(t).replace(/[&<>"']/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function placeRow(place,isCustom){
+  var row=document.createElement('div');
+  row.className='placerow'+(place.id===activePlaceId?' active':'');
+  var btn=document.createElement('button');
+  btn.type='button';btn.className='placeselect';
+  btn.setAttribute('aria-label',place.name+'を選ぶ');
+  var check=document.createElement('span');
+  check.className='check';
+  check.textContent=place.id===activePlaceId?'●':'';
+  var name=document.createElement('span');
+  name.className='pname';name.textContent=place.name;
+  var coord=document.createElement('span');
+  coord.className='pcoord';coord.textContent=fmtCoord(place.lat,place.lon);
+  btn.appendChild(check);btn.appendChild(name);btn.appendChild(coord);
+  btn.addEventListener('click',function(){
+    applyPlace(place,{recenter:true});
+    closePlaceSheet();
+  });
+  row.appendChild(btn);
+  if(isCustom){
+    var edit=document.createElement('button');
+    edit.type='button';edit.className='rowbtn';edit.textContent='編集';
+    edit.setAttribute('aria-label',place.name+'を編集');
+    edit.addEventListener('click',function(){startEditPlace(place);});
+    var del=document.createElement('button');
+    del.type='button';del.className='rowbtn del';del.textContent='削除';
+    del.setAttribute('aria-label',place.name+'を削除');
+    del.addEventListener('click',function(){deletePlace(place);});
+    row.appendChild(edit);row.appendChild(del);
+  }
+  return row;
+}
+function renderPlaceLists(){
+  var preset=$('presetlist'),custom=$('customlist'),i;
+  if(!preset||!custom)return;
+  preset.innerHTML='';custom.innerHTML='';
+  for(i=0;i<PRESET_PLACES.length;i++)preset.appendChild(placeRow(PRESET_PLACES[i],false));
+  for(i=0;i<customPlaces.length;i++)custom.appendChild(placeRow(customPlaces[i],true));
+  $('customempty').style.display=customPlaces.length?'none':'block';
+}
+function resetPlaceForm(){
+  editingPlaceId=null;
+  $('placeform').reset();
+  $('placeerror').textContent='';
+  $('placeformtitle').textContent='場所を追加';
+  $('placesubmit').textContent='追加する';
+  $('placecanceledit').style.display='none';
+}
+function startEditPlace(place){
+  editingPlaceId=place.id;
+  $('place-name').value=place.name;
+  $('place-lat').value=place.lat;
+  $('place-lon').value=place.lon;
+  $('placeerror').textContent='';
+  $('placeformtitle').textContent='場所を編集';
+  $('placesubmit').textContent='保存する';
+  $('placecanceledit').style.display='';
+  $('place-name').focus();
+  $('placeform').scrollIntoView({block:'nearest'});
+}
+function deletePlace(place){
+  customPlaces=customPlaces.filter(function(pl){return pl.id!==place.id;});
+  if(editingPlaceId===place.id)resetPlaceForm();
+  if(activePlaceId===place.id){
+    applyPlace(PRESET_PLACES[0],{recenter:true});
+  }else{
+    savePlaces();renderPlaceLists();
+  }
+}
+function openPlaceSheet(){
+  renderPlaceLists();
+  var sheet=$('placesheet');
+  sheet.className='sheet open';
+  sheet.setAttribute('aria-hidden','false');
+  $('placeclose').focus();
+}
+function closePlaceSheet(){
+  var sheet=$('placesheet');
+  sheet.className='sheet';
+  sheet.setAttribute('aria-hidden','true');
+  resetPlaceForm();
+}
+$('placebtn').addEventListener('click',openPlaceSheet);
+$('placeclose').addEventListener('click',closePlaceSheet);
+$('placesheet').addEventListener('click',function(e){
+  if(e.target===this)closePlaceSheet();
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&$('placesheet').className.indexOf('open')>=0)closePlaceSheet();
+});
+$('placecanceledit').addEventListener('click',resetPlaceForm);
+$('placeform').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=$('place-name').value.trim();
+  var latText=$('place-lat').value.trim(),lonText=$('place-lon').value.trim();
+  var lat=Number(latText),lon=Number(lonText);
+  var err=$('placeerror');
+  if(!name){err.textContent='名前を入れてください。';$('place-name').focus();return;}
+  if(latText===''||!isFinite(lat)||lat<-90||lat>90){
+    err.textContent='緯度は −90 から 90 の数で入れてください。';$('place-lat').focus();return;
+  }
+  if(lonText===''||!isFinite(lon)||lon<-180||lon>180){
+    err.textContent='経度は −180 から 180 の数で入れてください。';$('place-lon').focus();return;
+  }
+  if(editingPlaceId){
+    var target=null,i;
+    for(i=0;i<customPlaces.length;i++)
+      if(customPlaces[i].id===editingPlaceId)target=customPlaces[i];
+    if(target){
+      target.name=name;target.lat=lat;target.lon=lon;
+      var wasActive=target.id===activePlaceId;
+      resetPlaceForm();
+      if(wasActive)applyPlace(target,{recenter:true});
+      else{savePlaces();renderPlaceLists();}
+      closePlaceSheet();
+      return;
+    }
+    resetPlaceForm();
+  }
+  var place={id:'custom-'+Date.now().toString(36)+
+             Math.floor(Math.random()*1e6).toString(36),
+             name:name,lat:lat,lon:lon};
+  customPlaces.push(place);
+  resetPlaceForm();
+  applyPlace(place,{recenter:true});
+  closePlaceSheet();
+});
+function centerLon(ms){
+  return state.refLon-(ms-state.refMs)/3600e3*15.0410687;
+}
+function setMoment(ms,opts){
+  opts=opts||{};
+  state.ms=ms;
+  if(opts.recenter)state.refMs=ms;
+  if(opts.live!==undefined)state.live=opts.live;
+  renderClock();drawGlobe();renderToday();
+}
+
+/* ================= 月の描画 ================= */
+function drawMoonDisk(ctx,x,y,r,illum,lightAngle){
+  /* lightAngle: 光の来る方向（canvas座標、ラジアン）。illum: 輝面比 */
+  ctx.save();
+  ctx.translate(x,y);
+  /* 暗い側 */
+  ctx.beginPath();ctx.arc(0,0,r,0,Math.PI*2);
+  ctx.fillStyle='#17191e';ctx.fill();
+  /* 光る側（光方向を+xに回転して描く） */
+  ctx.rotate(lightAngle);
+  ctx.beginPath();
+  var i,t,px,py;
+  for(i=0;i<=40;i++){t=i/40*Math.PI;px=r*Math.sin(t);py=-r*Math.cos(t);
+    if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
+  var termX=r*(1-2*illum);
+  for(i=40;i>=0;i--){t=i/40*Math.PI;px=termX*Math.sin(t);py=-r*Math.cos(t);
+    ctx.lineTo(px,py);}
+  ctx.closePath();
+  var g=ctx.createRadialGradient(r*0.35,-r*0.3,r*0.1,0,0,r*1.25);
+  g.addColorStop(0,'#f4efe2');g.addColorStop(0.7,'#ddd6c4');g.addColorStop(1,'#b8b09c');
+  ctx.fillStyle=g;ctx.fill();
+  /* 模様（海） */
+  ctx.clip();
+  ctx.fillStyle='rgba(120,116,104,0.16)';
+  var craters=[[0.28,-0.34,0.3],[-0.2,0.08,0.24],[0.48,0.3,0.17],[-0.42,-0.4,0.15],[0.02,0.52,0.14],[-0.05,-0.62,0.12],[0.62,-0.08,0.11]];
+  for(i=0;i<craters.length;i++){
+    ctx.beginPath();
+    ctx.arc(craters[i][0]*r,craters[i][1]*r,craters[i][2]*r,0,Math.PI*2);
+    ctx.fill();
+  }
+  ctx.restore();
+  /* 輪郭 */
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.strokeStyle='rgba(233,228,214,0.35)';ctx.lineWidth=1;ctx.stroke();
+}
+
+/* ================= 地球の描画 ================= */
+var globeCanvas=$('globe'), gtx=globeCanvas.getContext('2d');
+var earthOff=document.createElement('canvas'), etx=earthOff.getContext('2d');
+var globeGeom=null, pixelVec=null;
+var stars=[];
+(function(){
+  var seed=1234567;
+  function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;}
+  for(var i=0;i<170;i++)stars.push({x:rnd(),y:rnd(),r:rnd()*1.1+0.3,a:0.12+rnd()*0.5});
+})();
+function layoutGlobe(){
+  var box=globeCanvas.parentElement;
+  var W=Math.min(box.clientWidth,600);
+  var H=W*0.94;
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  globeCanvas.width=Math.round(W*dpr);
+  globeCanvas.height=Math.round(H*dpr);
+  globeCanvas.style.height=H+'px';
+  var R=W*0.335;
+  globeGeom={W:W,H:H,dpr:dpr,cx:W/2,cy:H/2,R:R,
+             orbitA:W*0.462,orbitB:W*0.185,tilt:-18*D2R};
+  /* 地球オフスクリーン（直径最大約540px） */
+  var scale=Math.min(480/(2*R),2);
+  var S=Math.max(120,Math.round(2*R*scale));
+  earthOff.width=S;earthOff.height=S;
+  pixelVec={S:S,vx:new Float32Array(S*S),vy:new Float32Array(S*S),vz:new Float32Array(S*S)};
+  for(var y=0;y<S;y++)for(var x=0;x<S;x++){
+    var vx=(x+0.5)/S*2-1, vy=1-(y+0.5)/S*2;
+    var r2=vx*vx+vy*vy, idx=y*S+x;
+    pixelVec.vx[idx]=vx;pixelVec.vy[idx]=vy;
+    pixelVec.vz[idx]=r2<1?Math.sqrt(1-r2):-1;
+  }
+}
+function smoothstep(a,b,x){var t=(x-a)/(b-a);t=t<0?0:t>1?1:t;return t*t*(3-2*t);}
+function drawEarthPixels(ms){
+  var S=pixelVec.S;
+  var img=etx.createImageData(S,S);
+  var data=img.data;
+  var lat0=state.refLat, lon0=centerLon(ms);
+  /* 視点基底（ECEF） */
+  var u=[cosD(lat0)*cosD(lon0),cosD(lat0)*sinD(lon0),sinD(lat0)];
+  var e=[-sinD(lon0),cosD(lon0),0];
+  var n=[-sinD(lat0)*cosD(lon0),-sinD(lat0)*sinD(lon0),cosD(lat0)];
+  /* 太陽方向（直下点） */
+  var s=sunPos(ms);
+  var subLon=s.ra-gmst(ms);
+  var sd=[cosD(s.dec)*cosD(subLon),cosD(s.dec)*sinD(subLon),sinD(s.dec)];
+  var vxA=pixelVec.vx,vyA=pixelVec.vy,vzA=pixelVec.vz;
+  for(var idx=0;idx<S*S;idx++){
+    var vz=vzA[idx];
+    if(vz<0)continue;
+    var vx=vxA[idx],vy=vyA[idx];
+    var X=u[0]*vz+e[0]*vx+n[0]*vy;
+    var Y=u[1]*vz+e[1]*vx+n[1]*vy;
+    var Z=u[2]*vz+e[2]*vx+n[2]*vy;
+    var lat=Math.asin(Z<-1?-1:Z>1?1:Z)*R2D;
+    var lon=Math.atan2(Y,X)*R2D;
+    var mx=((lon+180)/360*MASK_W)|0; if(mx>=MASK_W)mx=MASK_W-1; if(mx<0)mx=0;
+    var my=((90-lat)/180*MASK_H)|0; if(my>=MASK_H)my=MASK_H-1; if(my<0)my=0;
+    var ti=(my*MASK_W+mx)*3;
+    var dot=X*sd[0]+Y*sd[1]+Z*sd[2];
+    var day=smoothstep(-0.14,0.38,dot);
+    var bright=(0.39+0.68*day)*(0.8+0.2*vz);
+    var warm=(dot>-0.35&&dot<0.35)?Math.exp(-(dot/0.085)*(dot/0.085))*0.4:0;
+    var o=idx*4;
+    var r=texRGB[ti]*bright+255*warm*0.55;
+    var g=texRGB[ti+1]*bright+150*warm*0.4;
+    var b=texRGB[ti+2]*bright*(1.06-0.14*day)+60*warm*0.25;
+    /* 海の照り返し */
+    if(landMask[my*MASK_W+mx]===0&&dot>0){
+      var spec=dot*dot*dot*vz*22;
+      r+=spec;g+=spec;b+=spec*1.1;
+    }
+    data[o]=r>255?255:r;
+    data[o+1]=g>255?255:g;
+    data[o+2]=b>255?255:b;
+    /* 縁を少しぼかす */
+    var rr2=vx*vx+vy*vy;
+    data[o+3]=rr2>0.985?Math.max(0,(1-rr2)/0.015)*255:255;
+  }
+  etx.putImageData(img,0,0);
+  return {u:u,e:e,n:n,sd:sd,subLon:subLon};
+}
+function project(lat,lon,basis){
+  var p=[cosD(lat)*cosD(lon),cosD(lat)*sinD(lon),sinD(lat)];
+  return {
+    x:p[0]*basis.e[0]+p[1]*basis.e[1]+p[2]*basis.e[2],
+    y:p[0]*basis.n[0]+p[1]*basis.n[1]+p[2]*basis.n[2],
+    z:p[0]*basis.u[0]+p[1]*basis.u[1]+p[2]*basis.u[2]
+  };
+}
+function drawGlobe(){
+  if(!globeGeom)layoutGlobe();
+  var G=globeGeom, ms=state.ms;
+  var ctx=gtx;
+  ctx.setTransform(G.dpr,0,0,G.dpr,0,0);
+  ctx.clearRect(0,0,G.W,G.H);
+  /* 星 */
+  for(var i=0;i<stars.length;i++){
+    var st=stars[i];
+    ctx.globalAlpha=st.a;
+    ctx.fillStyle='#e8e4d8';
+    ctx.beginPath();ctx.arc(st.x*G.W,st.y*G.H,st.r,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  var basis=drawEarthPixels(ms);
+  /* 月の位置（地心方向を画面へ投影し、軌道楕円上に置く） */
+  var m=moonPos(ms);
+  var moonLon=m.ra-gmst(ms);
+  var mp=project(m.dec,moonLon,basis);
+  var dirx=mp.x, diry=-mp.y; /* canvas座標（y下向き） */
+  var dl=Math.hypot(dirx,diry);
+  if(dl<0.08){ /* 視線方向に近いときは離角から方向を決める */
+    var sp=project(sunPos(ms).dec,basis.subLon,basis);
+    var baseAng=Math.atan2(-sp.y,sp.x);
+    var ang=baseAng-elongation(ms)*D2R;
+    dirx=Math.cos(ang);diry=Math.sin(ang);dl=1;
+  }
+  dirx/=dl;diry/=dl;
+  /* 楕円の回転座標系へ */
+  var ct=Math.cos(G.tilt),stt=Math.sin(G.tilt);
+  var lx=dirx*ct+diry*stt, ly=-dirx*stt+diry*ct;
+  var phi=Math.atan2(ly/G.orbitB,lx/G.orbitA);
+  var ex=G.orbitA*Math.cos(phi), ey=G.orbitB*Math.sin(phi);
+  var moonX=G.cx+ex*ct-ey*stt, moonY=G.cy+ex*stt+ey*ct;
+  var moonR=Math.max(13,G.W*0.033);
+  var illum=moonIllum(ms);
+  var sp2=project(sunPos(ms).dec,basis.subLon,basis);
+  var lightAngle=Math.atan2(-sp2.y,sp2.x);
+  if(Math.hypot(sp2.x,sp2.y)<0.08){
+    lightAngle=elongation(ms)<180?0:Math.PI;
+  }
+  function orbitArc(from,to,alpha){
+    ctx.beginPath();
+    for(var i2=0;i2<=72;i2++){
+      var a=from+(to-from)*i2/72;
+      var px=G.orbitA*Math.cos(a),py=G.orbitB*Math.sin(a);
+      var sx=G.cx+px*ct-py*stt, sy=G.cy+px*stt+py*ct;
+      if(i2===0)ctx.moveTo(sx,sy);else ctx.lineTo(sx,sy);
+    }
+    ctx.strokeStyle='rgba(255,255,255,'+alpha+')';
+    ctx.lineWidth=1;ctx.stroke();
+  }
+  /* 軌道（奥側）→ 月（奥側なら）→ 地球 → 軌道（手前）→ 月（手前なら） */
+  orbitArc(Math.PI,Math.PI*2,0.28);
+  if(mp.z<0)drawMoonDisk(ctx,moonX,moonY,moonR,illum,lightAngle);
+  /* 大気の光 */
+  var glow=ctx.createRadialGradient(G.cx,G.cy,G.R*0.96,G.cx,G.cy,G.R*1.14);
+  glow.addColorStop(0,'rgba(110,165,220,0.20)');
+  glow.addColorStop(1,'rgba(110,165,220,0)');
+  ctx.fillStyle=glow;
+  ctx.beginPath();ctx.arc(G.cx,G.cy,G.R*1.14,0,Math.PI*2);ctx.fill();
+  ctx.drawImage(earthOff,G.cx-G.R,G.cy-G.R,G.R*2,G.R*2);
+  ctx.beginPath();ctx.arc(G.cx,G.cy,G.R,0,Math.PI*2);
+  ctx.strokeStyle='rgba(180,205,235,0.35)';ctx.lineWidth=1;ctx.stroke();
+  orbitArc(0,Math.PI,0.42);
+  if(mp.z>=0)drawMoonDisk(ctx,moonX,moonY,moonR,illum,lightAngle);
+  /* 選択中の場所のマーカー */
+  var home=project(LAT,LON,basis);
+  if(home.z>0.03){
+    var hx=G.cx+home.x*G.R, hy=G.cy-home.y*G.R;
+    var pulse=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ?0.5:(0.5+0.5*Math.sin(Date.now()/900));
+    var hg=ctx.createRadialGradient(hx,hy,0,hx,hy,16);
+    hg.addColorStop(0,'rgba(255,214,140,0.95)');
+    hg.addColorStop(0.35,'rgba(255,190,90,'+(0.35+0.25*pulse)+')');
+    hg.addColorStop(1,'rgba(255,190,90,0)');
+    ctx.fillStyle=hg;
+    ctx.beginPath();ctx.arc(hx,hy,16,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#ffe9bd';
+    ctx.beginPath();ctx.arc(hx,hy,2.4,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='rgba(255,233,189,0.55)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.arc(hx,hy,6+3*pulse,0,Math.PI*2);ctx.stroke();
+    ctx.fillStyle='rgba(242,239,232,0.92)';
+    ctx.font='11px "Hiragino Sans","Noto Sans JP",sans-serif';
+    ctx.textBaseline='middle';
+    var placeLabel=activePlace().name;
+    if(placeLabel.length>14)placeLabel=placeLabel.slice(0,14)+'…';
+    if(hx>G.W-110){ctx.textAlign='right';ctx.fillText(placeLabel,hx-13,hy+1);}
+    else{ctx.textAlign='left';ctx.fillText(placeLabel,hx+13,hy+1);}
+  }
+}
+
+/* ================= 「今日」の表示 ================= */
+function renderClock(){
+  var p=jstParts(state.ms);
+  $('clock').textContent=p.h+':'+pad2(p.mi)+':'+pad2(p.s);
+  $('livedot').className='livedot'+(state.live?'':' off');
+  $('clocklabel').textContent=state.live?'日本時 ・ 現在':'日本時 ・ 表示中';
+}
+var lastTodayKey='';
+function renderToday(){
+  var ms=state.ms,p=jstParts(ms);
+  var key=p.y+'-'+p.mo+'-'+p.d+'|'+activePlaceId;
+  var q=kyureki(ms);
+  var pnm=prevNewMoon(ms);
+  var age=(ms-pnm.t)/86400e3;
+  /* 月齢は毎分変わるので日付キーとは別に更新 */
+  $('moonage').textContent=age.toFixed(1);
+  if(key===lastTodayKey)return;
+  lastTodayKey=key;
+  $('gregdate').innerHTML=p.mo+'月'+p.d+'日<span class="dow">（'+DOW[p.dow]+'）</span>';
+  $('kyudate').textContent='旧暦'+(q.leap?'閏':'')+q.month+'月'+q.day+'日';
+  $('yearline').textContent=p.y+'年 ／ 旧暦'+q.year+'年';
+  /* 節気 */
+  var ti=termInfoAt(ms);
+  var tn=$('termname');
+  tn.textContent=ti.cur.name;
+  tn.className='termname'+(ti.isTermDay?' today':'');
+  $('termen').textContent=ti.cur.yomi+' ・ '+ti.cur.en;
+  $('termmeaning').textContent=ti.cur.meaning;
+  var daysSince=Math.floor((startOfJstDay(ms)-startOfJstDay(ti.cur.ms))/86400e3);
+  var daysNext=Math.ceil((startOfJstDay(ti.next.ms)-startOfJstDay(ms))/86400e3);
+  $('termsub').innerHTML=
+    (ti.isTermDay?'<b>本日</b> '+fmtTime(ti.cur.ms)+' に'+ti.cur.name+'入り'
+                 :ti.cur.name+'から<b>'+daysSince+'日目</b>')+
+    '　七十二候 <b>'+ti.kou+'</b>　次は<b>'+ti.next.name+'</b> '+fmtMD(ti.next.ms)+'（あと'+daysNext+'日）'+
+    '<br>太陽黄経 '+ti.lambda.toFixed(1)+'°';
+  /* 日の出入り・月の出入り */
+  var ev=dayEvents(p.y,p.mo,p.d);
+  function pick(list,rising){
+    for(var i=0;i<list.length;i++)if(list[i].rising===rising)return list[i].t;
+    return null;
+  }
+  var sunrise=pick(ev.sun,true),sunset=pick(ev.sun,false);
+  var moonrise=pick(ev.moon,true),moonset=pick(ev.moon,false);
+  $('sunrise').textContent=sunrise?fmtTime(sunrise):'—';
+  $('sunset').textContent=sunset?fmtTime(sunset):'—';
+  $('moonrise').textContent=moonrise?fmtTime(moonrise):'なし';
+  var illum=moonIllum(jstMs(p.y,p.mo,p.d,21));
+  var phaseName=PHASE_NAMES[q.day]||'';
+  $('datasub').innerHTML=
+    '<span>月の入り<b>'+(moonset?fmtTime(moonset):'なし')+'</b></span>'+
+    '<span>月の南中<b>'+fmtTime(ev.moonTransit)+'</b></span>'+
+    '<span>輝面比<b>'+Math.round(illum*100)+'%</b></span>'+
+    (phaseName?'<span>月の名<b>'+phaseName+'</b></span>':'');
+  drawStrip(ms,q,pnm);
+  drawDayRing(p,sunrise,sunset,moonrise,moonset);
+  /* 一日の輪の説明 */
+  var dayLen=(sunrise&&sunset&&sunset>sunrise)?(sunset-sunrise)/3600e3:null;
+  function lenText(hours){
+    if(hours===null)return '—';
+    var totalMin=Math.round(hours*60);
+    return Math.floor(totalMin/60)+'時間'+pad2(totalMin%60)+'分';
+  }
+  $('lifelists').innerHTML=
+    '<li><span class="sw" style="background:var(--day)"></span>昼の長さ <b>'+lenText(dayLen)+'</b></li>'+
+    '<li>夜の長さ <b>'+lenText(dayLen===null?null:24-dayLen)+'</b></li>'+
+    '<li>太陽の南中 <b>'+fmtTime(ev.sunTransit)+'</b></li>'+
+    '<li><span class="sw" style="background:var(--moon)"></span>月の出 <b>'+
+      (moonrise?fmtTime(moonrise):'なし')+'</b>　月の入り <b>'+
+      (moonset?fmtTime(moonset):'なし')+'</b></li>';
+}
+function drawStrip(ms,q,pnm){
+  var canvas=$('strip');
+  var W=canvas.parentElement.clientWidth;
+  var H=96,dpr=Math.min(window.devicePixelRatio||1,2);
+  canvas.width=W*dpr;canvas.height=H*dpr;canvas.style.height=H+'px';
+  var ctx=canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  var start=pnm.t,next=newMoonMs(pnm.k+1);
+  var x0=26,x1=W-26,cy=30;
+  ctx.strokeStyle='rgba(255,255,255,0.16)';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(x0,cy);ctx.lineTo(x1,cy);ctx.stroke();
+  var ageNow=(ms-start)/86400e3;
+  var full=phaseMoment(start,180);
+  $('stripcap').textContent='旧暦'+(q.leap?'閏':'')+q.month+'月　朔 '+fmtMD(start)+' – 晦日 '+fmtMD(next-86400e3);
+  $('stripphase').textContent='望 '+fmtMD(full)+' '+fmtTime(full);
+  for(var a=0;a<=28;a+=2){
+    var t=start+a*86400e3;
+    var x=x0+(x1-x0)*a/29.53;
+    var illum=moonIllum(t);
+    var waxing=a<14.77;
+    var isToday=Math.abs(a-ageNow)<1;
+    drawMoonDisk(ctx,x,cy,isToday?13:10.5,illum,waxing?0:Math.PI);
+    if(isToday){
+      ctx.fillStyle='#c9a86a';
+      ctx.beginPath();ctx.arc(x,cy+22,2.4,0,Math.PI*2);ctx.fill();
+    }
+  }
+  ctx.fillStyle='#9a968c';ctx.font='11px "Hiragino Sans","Noto Sans JP",sans-serif';
+  ctx.textAlign='center';
+  var labels=[[0,'朔'],[7.38,'上弦'],[14.77,'望'],[22.15,'下弦'],[28.5,'晦']];
+  labels.forEach(function(L){
+    var x=x0+(x1-x0)*L[0]/29.53;
+    ctx.fillText(L[1],x,cy+40);
+  });
+  ctx.fillStyle='#5d5a53';ctx.font='10px "Hiragino Sans",sans-serif';
+  ctx.fillText(fmtMD(start),x0,cy+56);
+  ctx.fillText(fmtMD(full),x0+(x1-x0)*14.77/29.53,cy+56);
+  canvas._stripGeom={x0:x0,x1:x1,start:start};
+}
+function arcPath(cx,cy,r,h0,h1){
+  /* 0時を真上、時計回り */
+  var a0=(h0/24*360-90)*D2R,a1=(h1/24*360-90)*D2R;
+  var large=((h1-h0+24)%24)>12?1:0;
+  return 'M '+(cx+r*Math.cos(a0)).toFixed(1)+' '+(cy+r*Math.sin(a0)).toFixed(1)+
+         ' A '+r+' '+r+' 0 '+large+' 1 '+(cx+r*Math.cos(a1)).toFixed(1)+' '+(cy+r*Math.sin(a1)).toFixed(1);
+}
+function drawDayRing(p,sunrise,sunset,moonrise,moonset){
+  var svg=$('dayring');
+  var cx=79,cy=79,r=58;
+  var html='';
+  function hourOf(ms){var q=jstParts(ms);return q.h+q.mi/60;}
+  function dotAt(hours,radius,fill,stroke){
+    var a=(hours/24*360-90)*D2R;
+    return '<circle cx="'+(cx+radius*Math.cos(a)).toFixed(1)+
+           '" cy="'+(cy+radius*Math.sin(a)).toFixed(1)+'" r="3.2" fill="'+fill+
+           '" stroke="'+stroke+'" stroke-width="1.2"/>';
+  }
+  html+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="7"/>';
+  /* 月が出ている時間帯（外側の輪） */
+  if(moonrise&&moonset){
+    var hMr=hourOf(moonrise),hMs=hourOf(moonset);
+    if(hMs>hMr){
+      html+='<path d="'+arcPath(cx,cy,r,hMr,hMs)+'" fill="none" stroke="#e9e4d6" stroke-width="3" stroke-linecap="round" opacity="0.75"/>';
+    }else{
+      html+='<path d="'+arcPath(cx,cy,r,hMr,24)+'" fill="none" stroke="#e9e4d6" stroke-width="3" stroke-linecap="round" opacity="0.75"/>';
+      html+='<path d="'+arcPath(cx,cy,r,0,hMs)+'" fill="none" stroke="#e9e4d6" stroke-width="3" stroke-linecap="round" opacity="0.75"/>';
+    }
+  }
+  if(moonrise)html+=dotAt(hourOf(moonrise),r,'#e9e4d6','#000');
+  if(moonset)html+=dotAt(hourOf(moonset),r,'#17191e','#e9e4d6');
+  /* 昼（内側の輪） */
+  if(sunrise&&sunset){
+    var hSr=hourOf(sunrise),hSs=hourOf(sunset);
+    if(hSs>hSr){
+      html+='<path d="'+arcPath(cx,cy,r-11,hSr,hSs)+'" fill="none" stroke="#d8b978" stroke-width="4" stroke-linecap="round"/>';
+    }
+    html+=dotAt(hSr,r-11,'#d8b978','#000');
+    html+=dotAt(hSs,r-11,'#17191e','#d8b978');
+  }
+  /* 時刻ラベル */
+  [[0,'0'],[6,'6'],[12,'12'],[18,'18']].forEach(function(L){
+    var a=(L[0]/24*360-90)*D2R;
+    var x=cx+(r+15)*Math.cos(a),y=cy+(r+15)*Math.sin(a);
+    html+='<text x="'+x.toFixed(1)+'" y="'+(y+4).toFixed(1)+'" fill="#9a968c" font-size="11" text-anchor="middle">'+L[1]+'</text>';
+  });
+  /* 現在時刻 */
+  var nowH=p.h+p.mi/60;
+  var a2=(nowH/24*360-90)*D2R;
+  html+='<circle cx="'+(cx+r*Math.cos(a2)).toFixed(1)+'" cy="'+(cy+r*Math.sin(a2)).toFixed(1)+
+        '" r="4" fill="#f2efe8" stroke="#000" stroke-width="1.5"/>';
+  var dayLen=(sunrise&&sunset&&sunset>sunrise)?(sunset-sunrise)/3600e3:null;
+  var centerText='—';
+  if(dayLen!==null){
+    var totalMin=Math.round(dayLen*60);
+    centerText=Math.floor(totalMin/60)+'時間'+pad2(totalMin%60)+'分';
+  }
+  html+='<text x="'+cx+'" y="'+(cy-4)+'" fill="#9a968c" font-size="10.5" text-anchor="middle" letter-spacing="3">昼の長さ</text>';
+  html+='<text x="'+cx+'" y="'+(cy+16)+'" fill="#f2efe8" font-size="14.5" text-anchor="middle" font-family="serif">'+centerText+'</text>';
+  svg.innerHTML=html;
+}
+
+/* ================= 「月」の表示 ================= */
+var OLD_DAY_LABEL={1:'一日',15:'十五日'};
+function renderMonth(){
+  if(state.monthK===null)state.monthK=prevNewMoon(state.ms).k;
+  var m=monthByK(state.monthK);
+  if(!m)return;
+  var q=kyureki(m.start+12*3600e3);
+  $('monthtitle').textContent='旧暦'+q.year+'年 '+(q.leap?'閏':'')+q.month+'月';
+  var days=Math.round((m.end-m.start)/86400e3);
+  $('monthsub').textContent=fmtMD(m.start)+' – '+fmtMD(m.end-86400e3)+'（'+days+'日）';
+  var full=phaseMoment(m.newMoon,180);
+  var firstQ=phaseMoment(m.newMoon,90),lastQ=phaseMoment(m.newMoon,270);
+  $('monthsummary').innerHTML=
+    '朔 <b>'+fmtMD(m.newMoon)+' '+fmtTime(m.newMoon)+'</b>　'+
+    '上弦 <b>'+fmtMD(firstQ)+'</b>　望 <b>'+fmtMD(full)+' '+fmtTime(full)+'</b>　'+
+    '下弦 <b>'+fmtMD(lastQ)+'</b>';
+  var grid=$('monthgrid');
+  grid.innerHTML='';
+  var firstDow=jstParts(m.start).dow;
+  var i,div;
+  for(i=0;i<firstDow;i++){div=document.createElement('div');div.className='blank';grid.appendChild(div);}
+  var todayStart=startOfJstDay(Date.now());
+  var termsHere={};
+  [jstParts(m.start).y,jstParts(m.end).y].forEach(function(y){
+    termsOfYear(y).forEach(function(t){
+      var ds=startOfJstDay(t.ms);
+      if(ds>=m.start&&ds<m.end)termsHere[ds]=t.name;
+    });
+  });
+  for(i=0;i<days;i++){
+    (function(i){
+      var dayMs=m.start+i*86400e3;
+      var gp=jstParts(dayMs);
+      var btn=document.createElement('button');
+      btn.className='daycell'+((i===0||i===14)?' key':'')+(dayMs===todayStart?' today':'');
+      btn.setAttribute('aria-label',gp.mo+'月'+gp.d+'日 旧暦'+(i+1)+'日');
+      var oldLabel=OLD_DAY_LABEL[i+1]||(i+1)+'日';
+      var mark=termsHere[dayMs]||'';
+      btn.innerHTML=
+        '<span class="old">'+oldLabel+'</span>'+
+        '<canvas width="52" height="52" style="width:26px;height:26px"></canvas>'+
+        '<span class="greg2">'+gp.mo+'/'+gp.d+'</span>'+
+        '<span class="mark">'+mark+'</span>';
+      var cv=btn.querySelector('canvas');
+      var ctx=cv.getContext('2d');
+      var noon=dayMs+21*3600e3; /* その日の夜の月 */
+      var age=(noon-m.newMoon)/86400e3;
+      drawMoonDisk(ctx,26,26,21,moonIllum(noon),age<14.77?0:Math.PI);
+      btn.addEventListener('click',function(){
+        var cur=jstParts(state.ms);
+        setMoment(jstMs(gp.y,gp.mo,gp.d,cur.h,cur.mi),{recenter:true,live:false});
+        switchView('today');
+        window.scrollTo({top:0,behavior:'smooth'});
+      });
+      grid.appendChild(btn);
+    })(i);
+  }
+}
+
+/* ================= 「年」の表示 ================= */
+function renderYear(){
+  if(state.year===null)state.year=jstParts(state.ms).y;
+  var y=state.year;
+  $('yeartitle').textContent=y+'年';
+  var terms=termsOfYear(y);
+  var ti=termInfoAt(state.ms);
+  var nextName=(ti.next&&jstParts(ti.next.ms).y===y)?ti.next.name:null;
+  if(state.selTermLambda===null){
+    state.selTermLambda=ti.next?ti.next.lambda:270;
+  }
+  var sel=null;
+  terms.forEach(function(t){if(t.lambda===state.selTermLambda)sel=t;});
+  if(!sel)sel=terms[0];
+  /* 輪 */
+  var svg=$('yearring');
+  var cx=200,cy=200,R=126;
+  var html='';
+  html+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>';
+  html+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(R-26)+'" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>';
+  /* 四季の色帯（薄く） */
+  var seasons=[[315,45,'rgba(180,200,150,0.5)'],[45,135,'rgba(216,185,120,0.55)'],
+               [135,225,'rgba(200,140,90,0.5)'],[225,315,'rgba(125,148,196,0.55)']];
+  seasons.forEach(function(sv){
+    var a0=-sv[0]*D2R,a1=-sv[1]*D2R;
+    /* 反時計回りに描く */
+    html+='<path d="M '+(cx+R*Math.cos(a0)).toFixed(1)+' '+(cy+R*Math.sin(a0)).toFixed(1)+
+          ' A '+R+' '+R+' 0 0 0 '+(cx+R*Math.cos(a1)).toFixed(1)+' '+(cy+R*Math.sin(a1)).toFixed(1)+
+          '" fill="none" stroke="'+sv[2]+'" stroke-width="3"/>';
+  });
+  /* 現在位置 */
+  if(jstParts(state.ms).y===y){
+    var ca=-ti.lambda*D2R;
+    html+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+R*Math.cos(ca)).toFixed(1)+'" y2="'+(cy+R*Math.sin(ca)).toFixed(1)+
+          '" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>';
+    html+='<circle cx="'+(cx+R*Math.cos(ca)).toFixed(1)+'" cy="'+(cy+R*Math.sin(ca)).toFixed(1)+
+          '" r="4.5" fill="#f2efe8"/>';
+  }
+  terms.forEach(function(t,idx){
+    var a=-t.lambda*D2R;
+    var x=cx+R*Math.cos(a),yy=cy+R*Math.sin(a);
+    var labelR=R+(idx%2===0?24:44);
+    var lx=cx+labelR*Math.cos(a),ly=cy+labelR*Math.sin(a);
+    var isSel=t.lambda===state.selTermLambda;
+    var isNext=t.name===nextName;
+    html+='<g class="termhit" data-lambda="'+t.lambda+'" style="cursor:pointer">';
+    html+='<circle cx="'+x.toFixed(1)+'" cy="'+yy.toFixed(1)+'" r="17" fill="transparent"/>';
+    html+='<circle cx="'+x.toFixed(1)+'" cy="'+yy.toFixed(1)+'" r="'+(isSel?4.5:2.6)+
+          '" fill="'+(isSel?'#c9a86a':(isNext?'#e9e4d6':'#8a867c'))+'"/>';
+    html+='<text x="'+lx.toFixed(1)+'" y="'+(ly+4.5).toFixed(1)+'" font-size="13.5" text-anchor="middle" '+
+          'font-family="serif" fill="'+(isSel?'#c9a86a':'#cfcabd')+'">'+t.name+'</text>';
+    html+='</g>';
+  });
+  /* 中央 */
+  html+='<text x="'+cx+'" y="'+(cy-8)+'" font-size="26" text-anchor="middle" font-family="serif" fill="#f2efe8" letter-spacing="6">'+sel.name+'</text>';
+  html+='<text x="'+cx+'" y="'+(cy+18)+'" font-size="12" text-anchor="middle" fill="#9a968c">'+fmtMD(sel.ms)+' '+fmtTime(sel.ms)+'</text>';
+  html+='<text x="'+cx+'" y="'+(cy+38)+'" font-size="10" text-anchor="middle" fill="#5d5a53" letter-spacing="2">太陽黄経 '+sel.lambda+'°</text>';
+  svg.innerHTML=html;
+  Array.prototype.forEach.call(svg.querySelectorAll('.termhit'),function(g){
+    g.addEventListener('click',function(){
+      state.selTermLambda=parseInt(g.getAttribute('data-lambda'),10);
+      renderYear();
+    });
+  });
+  /* 詳細 */
+  var kouStart=Math.floor(norm360(sel.lambda-315)/5)%72;
+  var kous=[KOU[kouStart],KOU[(kouStart+1)%72],KOU[(kouStart+2)%72]];
+  $('termdetail').innerHTML=
+    '<div class="tname">'+sel.name+'</div>'+
+    '<div class="tdate">'+y+'年 '+fmtMD(sel.ms)+'（'+DOW[jstParts(sel.ms).dow]+'）'+fmtTime(sel.ms)+' ・ '+sel.yomi+' ・ '+sel.en+'</div>'+
+    '<div class="tnote">'+sel.meaning+'</div>'+
+    '<div class="tkou">七十二候　'+kous.join(' ・ ')+'</div>';
+  /* 一覧 */
+  var list=$('termlist');
+  list.innerHTML='';
+  terms.forEach(function(t){
+    var btn=document.createElement('button');
+    btn.className='termbtn'+(t.ms<state.ms?' past':'')+
+      (t.lambda===state.selTermLambda?' sel':'')+(t.name===nextName?' next':'');
+    var p=jstParts(t.ms);
+    btn.innerHTML='<div class="tn">'+t.name+'</div><div class="td">'+p.mo+'/'+p.d+' '+fmtTime(t.ms)+'</div>';
+    btn.addEventListener('click',function(){
+      state.selTermLambda=t.lambda;renderYear();
+    });
+    list.appendChild(btn);
+  });
+}
+
+/* ================= 操作 ================= */
+function switchView(v){
+  state.view=v;
+  ['today','month','year'].forEach(function(name){
+    $('view-'+name).className='view'+(name===v?' active':'');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('nav.tabs button'),function(b){
+    b.className=b.getAttribute('data-view')===v?'active':'';
+  });
+  if(v==='today'){layoutGlobe();drawGlobe();lastTodayKey='';renderToday();}
+  if(v==='month')renderMonth();
+  if(v==='year')renderYear();
+}
+Array.prototype.forEach.call(document.querySelectorAll('nav.tabs button'),function(b){
+  b.addEventListener('click',function(){switchView(b.getAttribute('data-view'));});
+});
+$('prevday').addEventListener('click',function(){
+  setMoment(state.ms-86400e3,{recenter:true,live:false});
+});
+$('nextday').addEventListener('click',function(){
+  setMoment(state.ms+86400e3,{recenter:true,live:false});
+});
+$('nowbtn').addEventListener('click',function(){
+  state.monthK=null;state.year=null;state.selTermLambda=null;
+  setMoment(Date.now(),{recenter:true,live:true});
+});
+$('prevmonth').addEventListener('click',function(){state.monthK--;renderMonth();});
+$('nextmonth').addEventListener('click',function(){state.monthK++;renderMonth();});
+$('prevyear').addEventListener('click',function(){state.year--;renderYear();});
+$('nextyear').addEventListener('click',function(){state.year++;renderYear();});
+
+/* 地球ドラッグで時刻スクラブ */
+(function(){
+  var dragging=false,lastX=0,rafPending=false;
+  function pos(e){return e.touches?e.touches[0].clientX:e.clientX;}
+  globeCanvas.addEventListener('pointerdown',function(e){
+    dragging=true;lastX=pos(e);
+    globeCanvas.setPointerCapture&&globeCanvas.setPointerCapture(e.pointerId);
+  });
+  globeCanvas.addEventListener('pointermove',function(e){
+    if(!dragging)return;
+    var x=pos(e),dx=x-lastX;lastX=x;
+    if(!globeGeom)return;
+    var hours=dx/globeGeom.R*(12/Math.PI);
+    state.ms+=hours*3600e3;
+    state.live=false;
+    if(!rafPending){
+      rafPending=true;
+      requestAnimationFrame(function(){
+        rafPending=false;
+        renderClock();drawGlobe();renderToday();
+      });
+    }
+  });
+  function end(){if(dragging){dragging=false;renderClock();drawGlobe();renderToday();}}
+  globeCanvas.addEventListener('pointerup',end);
+  globeCanvas.addEventListener('pointercancel',end);
+})();
+/* 満ち欠け帯タップでその日へ */
+$('strip').addEventListener('click',function(e){
+  var g=this._stripGeom;if(!g)return;
+  var rect=this.getBoundingClientRect();
+  var x=e.clientX-rect.left;
+  var frac=(x-g.x0)/(g.x1-g.x0);
+  if(frac<0)frac=0;if(frac>1)frac=1;
+  var target=g.start+frac*29.53*86400e3;
+  var tp=jstParts(target),cur=jstParts(state.ms);
+  setMoment(jstMs(tp.y,tp.mo,tp.d,cur.h,cur.mi),{recenter:true,live:false});
+});
+
+/* ================= 起動・時計 ================= */
+function onResize(){
+  layoutGlobe();
+  if(state.view==='today'){drawGlobe();lastTodayKey='';renderToday();}
+}
+var resizeTimer=null;
+window.addEventListener('resize',function(){
+  clearTimeout(resizeTimer);resizeTimer=setTimeout(onResize,150);
+});
+loadPlaces();
+layoutGlobe();
+renderClock();
+drawGlobe();
+renderToday();
+setInterval(function(){
+  if(state.live){
+    state.ms=Date.now();
+    renderClock();
+    if(state.view==='today'){drawGlobe();renderToday();}
+  }
+},1000);
+</script>
+<script>
+if('serviceWorker' in navigator){
+  var swReloaded=false;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){
+    if(swReloaded)return;swReloaded=true;location.reload();
+  });
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
